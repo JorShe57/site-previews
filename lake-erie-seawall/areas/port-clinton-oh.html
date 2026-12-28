@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Barlow:wght@400;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
   <link rel="stylesheet" href="../assets/styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Lake Erie Seawall & Shoreline Repair", "url": "https://lakeerieseawallrepair.com", "telephone": "+14405550184", "areaServed": {"@type": "Place", "name": "Port Clinton, OH"}, "priceRange": "$$$", "description": "Referral service connecting Lake Erie waterfront owners in Ohio with independent marine contractors for armor stone revetments, steel sheet piling, seawall repair, breakwalls, and bluff stabilization."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does seawall repair cost in Port Clinton, OH?", "acceptedAnswer": {"@type": "Answer", "text": "In Port Clinton (Ottawa County), targeted sinkhole and tie-back repairs typically run $3,800–$18,000. New armor stone revetments run $420–$950 per foot and driven steel sheet piling runs $650–$1,350 per foot."}}, {"@type": "Question", "name": "Are crane barges or land excavators used in Port Clinton?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on access. Tight bluff lots without side-yard access often need a barge, while wide lots and canals can usually be built from land."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Lake Erie Seawall & Shoreline Repair", "url": "https://lakeerieseawallrepair.com", "telephone": "+14405550184", "areaServed": {"@type": "Place", "name": "Port Clinton, OH"}, "description": "Referral service connecting Lake Erie waterfront owners in Ohio with independent marine contractors for armor stone revetments, steel sheet piling, seawall repair, breakwalls, and bluff stabilization."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does seawall repair cost in Port Clinton, OH?", "acceptedAnswer": {"@type": "Answer", "text": "The independent marine contractor sets the price in a written quote after visiting your Port Clinton property. Bluff height, wave fetch, wall type, and barge or land access all affect it."}}, {"@type": "Question", "name": "Are crane barges or land excavators used in Port Clinton?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on access. Tight bluff lots without side-yard access often need a barge, while wide lots and canals can usually be built from land."}}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -27,7 +27,7 @@
 </svg><span><b>LAKE ERIE SEAWALL</b><small>Repair &amp; shoreline protection</small></span></a>
       <nav aria-label="Primary navigation">
         <ul>
-          <li><a href="../index.html#estimator">Estimate</a></li>
+          <li><a href="../index.html#matcher">Scope</a></li>
           <li><a href="../index.html#services">Wall types</a></li>
           <li><a href="../pricing-guide.html">Costs &amp; permits</a></li>
           <li><a href="../index.html#areas">Towns</a></li>
@@ -44,7 +44,7 @@
               <div class="title-main">
                 <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#areas">Towns</a> / Port Clinton</div>
                 <h1>Seawall repair in Port Clinton, Ohio</h1>
-                <div class="actions"><a class="btn btn-primary" href="tel:+14405550184">Call (440) 555-0184</a><a class="btn btn-line" href="#estimator">Estimate your cost</a></div>
+                <div class="actions"><a class="btn btn-primary" href="tel:+14405550184">Call (440) 555-0184</a><a class="btn btn-line" href="#matcher">Match your shoreline scope</a></div>
               </div>
               <dl class="cells">
                 <div><dt>County</dt><dd>Ottawa</dd></div>
@@ -59,26 +59,30 @@
           </div>
         </section>
         
-    <section class="band water" id="estimator">
+    <section class="band water" id="matcher">
       <div class="container">
         <div class="head">
-          <h2>What would it cost in Port Clinton?</h2>
-          <p>Set your footage and wall type for a planning range. Then add your town, name and phone if you want a contractor to look at it.</p>
+          <h2>What does your Port Clinton shoreline need?</h2>
+          <p>Set your footage, wall type and exposure to see a likely build approach. Then add your town, name and phone if you want a contractor to look at it.</p>
         </div>
         <div class="flow">
           <div>
-            <h3>Estimate it</h3>
-            <div class="foot-head"><label for="est-feet">Waterfront length</label><output id="est-feet-val" for="est-feet">75 ft</output></div>
-            <input type="range" id="est-feet" min="25" max="250" step="5" value="75" autocomplete="off">
+            <h3>Shoreline scope &amp; wall-type matcher</h3>
+            <div class="foot-head"><label for="match-feet">Waterfront length</label><output id="match-feet-val" for="match-feet">75 ft</output></div>
+            <input type="range" id="match-feet" min="25" max="250" step="5" value="75" autocomplete="off">
             <div class="scale label" aria-hidden="true"><span>25 ft</span><span>250 ft</span></div>
-            <div class="field"><label for="est-wall">Wall or repair type</label><select id="est-wall" autocomplete="off"><option value="armor">Armor stone revetment</option><option value="steel" selected>Steel sheet piling + cap</option><option value="repair">Tie-back &amp; sinkhole repair</option><option value="break">Offshore breakwall</option><option value="bluff">Bluff drainage &amp; stabilization</option></select></div>
-            <div class="field"><label for="est-exp">Wave exposure</label><select id="est-exp" autocomplete="off"><option value="unsure" data-short="Not sure yet">Not sure yet</option><option value="calm" data-short="Sheltered canal or lagoon">Sheltered canal or lagoon</option><option value="moderate" data-short="Bay or harbor">Bay or harbor, some open water</option><option value="high" data-short="Open lake">Open lake</option></select></div>
+            <div class="field"><label for="match-wall">Wall or repair type</label><select id="match-wall" autocomplete="off"><option value="armor">Armor stone revetment</option><option value="steel" selected>Steel sheet piling + cap</option><option value="repair">Tie-back &amp; sinkhole repair</option><option value="break">Offshore breakwall</option><option value="bluff">Bluff drainage &amp; stabilization</option></select></div>
+            <div class="field"><label for="match-exp">Wave exposure</label><select id="match-exp" autocomplete="off"><option value="unsure" data-short="Not sure yet">Not sure yet</option><option value="calm" data-short="Sheltered canal or lagoon">Sheltered canal or lagoon</option><option value="moderate" data-short="Bay or harbor">Bay or harbor, some open water</option><option value="high" data-short="Open lake">Open lake</option></select></div>
             <div class="result">
-              <strong>Estimated installed cost</strong>
-              <output id="est-range" for="est-feet est-wall est-exp" aria-live="off">$48,750 – $101,250</output>
-              <p class="label" id="est-rate">$650–$1,350 per foot</p>
-              <p id="est-note">This is the full published range. Pick an exposure to narrow it.</p>
-              <p>Likely permits: <span id="est-permit">USACE Buffalo District and ODNR</span></p>
+              <strong>Recommended build approach</strong>
+              <output id="match-scope" for="match-feet match-wall match-exp" aria-live="off">Tied-back steel sheet piling with a concrete cap</output>
+              <p id="match-why">Exposure decides whether the base needs stone. Pick one to narrow this.</p>
+              <dl class="specs">
+                <div><dt>Expected design life</dt><dd id="match-life">35–50+ years</dd></div>
+                <div><dt>Likely permit path</dt><dd id="match-permit">USACE Buffalo District and ODNR, usually as a joint review.</dd></div>
+                <div><dt>Typical construction access</dt><dd id="match-access">Land excavator where there is side-yard access, crane barge where there isn&#x27;t.</dd></div>
+              </dl>
+              <p class="quote-note">A starting point for the site visit, not an engineered design.</p>
               <div class="wall-drawing"><div data-wall="armor" hidden><svg class="section-svg" viewBox="0 0 400 260" role="img" aria-label="Cross-section of an armor stone revetment: boulders on a filter-fabric slope, locked by a toe stone set into the lakebed."><path class="lake" d="M150 112H400V192H150Z"/><path class="land" d="M-2 62H90L285 192H402V262H-2Z"/><path class="level" d="M172 112H400"/><text class="lvl" x="392" y="104" text-anchor="end">573.4 ft</text><g transform="translate(90 62) rotate(33.7)"><path class="dash" d="M-6 -4H232"/><path class="rock" d="M-14 -9L-10 -40L30 -44L36 -9ZM39 -9L35 -43L76 -40L82 -9ZM85 -9L82 -38L124 -45L128 -9ZM131 -9L129 -44L168 -39L175 -9ZM178 -9L174 -41L212 -43L218 -9Z"/></g><path class="rock" d="M280 208L276 168L300 156L338 164L342 208Z"/><text x="206" y="58">Armor stone</text><path class="thin" d="M203 55L188 68"/><text x="30" y="150">Filter fabric</text><path class="thin" d="M134 145L172 124"/><text x="272" y="238">Toe stone</text><path class="thin" d="M308 224V200"/></svg></div><div data-wall="steel"><svg class="section-svg" viewBox="0 0 400 260" role="img" aria-label="Cross-section of a steel sheet pile wall: vertical steel driven below the lakebed, a concrete cap, and a tie rod back to a buried anchor."><path class="lake" d="M200 112H400V192H200Z"/><path class="land" d="M-2 62H200V192H402V262H-2Z"/><path class="level" d="M204 112H400"/><text class="lvl" x="392" y="104" text-anchor="end">573.4 ft</text><path class="rod" d="M48 98H200"/><path class="rock" d="M34 78H52V120H34Z"/><path class="steel" d="M200 62V248"/><path class="rock" d="M180 46H222V72H180Z"/><text x="236" y="52">Concrete cap</text><path class="thin" d="M223 56H233"/><text x="92" y="90">Tie rod</text><text x="20" y="140">Anchor</text><text x="62" y="226">Steel sheet pile</text><path class="thin" d="M190 221H198"/></svg></div><div data-wall="repair" hidden><svg class="section-svg" viewBox="0 0 400 260" role="img" aria-label="Cross-section of a wall repair: a sinkhole and void behind a leaning wall, held by a helical tie-back with toe stone at the base."><path class="lake" d="M200 112H400V192H200Z"/><path class="land" d="M-2 62H96C118 62 118 88 142 88C164 88 168 62 212 62L202 192H402V262H-2Z"/><path class="level" d="M206 112H400"/><text class="lvl" x="392" y="104" text-anchor="end">573.4 ft</text><path class="rock" d="M150 104C170 96 196 104 204 118L202 144C186 152 156 140 150 104Z"/><path class="thin" d="M158 112L172 140M168 104L186 145M180 102L198 142M194 106L203 126"/><path class="steel" d="M212 52L198 246"/><path class="rod" d="M208 92L44 176"/><path class="rod" d="M90 143L98 159M72 152L80 168M54 161L62 177"/><path class="rock" d="M206 208L210 172L238 164L262 178L266 208Z"/><path class="rock" d="M268 208L266 184L290 178L304 208Z"/><text x="112" y="48">Sinkhole</text><path class="thin" d="M142 54V84"/><text x="236" y="150">Filled void</text><path class="thin" d="M232 146L194 130"/><text x="20" y="206">Tie-back</text><path class="thin" d="M58 194L66 172"/><text x="250" y="238">Toe stone</text><path class="thin" d="M280 224L272 204"/></svg></div><div data-wall="break" hidden><svg class="section-svg" viewBox="0 0 400 260" role="img" aria-label="Cross-section of an offshore breakwall: a stone mound rising above the waterline, with calmer water on the shore side."><path class="lake" d="M40 112H400V200H40Z"/><path class="land" d="M-2 88H34L118 200H402V262H-2Z"/><path class="level" d="M300 112H400"/><text class="lvl" x="392" y="104" text-anchor="end">573.4 ft</text><path class="level" d="M52 112H198"/><path class="rock" d="M150 200L166 166L196 164L204 200ZM206 200L200 162L240 158L248 200ZM250 200L244 162L284 160L292 200ZM294 200L290 164L322 168L340 200ZM176 162L190 130L224 126L230 156ZM232 154L228 124L268 128L274 156ZM276 156L272 130L298 134L312 162ZM204 122L216 92L262 90L280 126Z"/><path class="thin" d="M322 136Q332 126 342 136T362 136T382 136"/><text x="196" y="74">Stone breakwall</text><text x="76" y="136">Calm side</text><text x="318" y="156">Open lake</text></svg></div><div data-wall="bluff" hidden><svg class="section-svg" viewBox="0 0 400 260" role="img" aria-label="Cross-section of a stabilized bluff: a drain near the top carries groundwater through a pipe to the toe, which is armored with stone."><path class="lake" d="M250 142H400V206H250Z"/><path class="land" d="M-2 42H168L276 206H402V262H-2Z"/><path class="level" d="M262 142H400"/><text class="lvl" x="392" y="134" text-anchor="end">573.4 ft</text><path class="rod" d="M118 98L150 128L246 186"/><circle class="rock" cx="112" cy="92" r="12"/><path class="dash" d="M30 60L92 88M22 96H92"/><path class="rock" d="M250 214L238 178L262 160L288 176L292 214ZM294 214L290 182L316 178L330 214Z"/><text x="184" y="60">Regraded slope</text><path class="thin" d="M194 66L188 74"/><text x="28" y="126">Drain</text><path class="thin" d="M74 120L100 102"/><text x="68" y="182">Pipe to toe</text><path class="thin" d="M156 172L182 150"/><text x="272" y="240">Toe stone</text><path class="thin" d="M306 226V206"/></svg></div></div>
             </div>
           </div>
@@ -90,12 +94,12 @@
               <input type="hidden" name="frontage" data-carry="footage" value="75 ft">
               <input type="hidden" name="service_type" data-carry="wall" value="Steel sheet piling + cap">
               <input type="hidden" name="wave_exposure" data-carry="exposure" value="Not sure yet">
-              <input type="hidden" name="estimate_shown" data-carry="range" value="$48,750 – $101,250">
-              <dl class="carry" aria-label="Carried over from your estimate">
+              <input type="hidden" name="recommended_scope" data-carry="scope" value="Tied-back steel sheet piling with a concrete cap">
+              <dl class="carry" aria-label="Carried over from the matcher">
                 <div><dt>Footage</dt><dd data-carry="footage">75 ft</dd></div>
                 <div><dt>Wall type</dt><dd data-carry="wall">Steel sheet piling + cap</dd></div>
                 <div><dt>Exposure</dt><dd data-carry="exposure">Not sure yet</dd></div>
-                <div><dt>Estimate</dt><dd data-carry="range">$48,750 – $101,250</dd></div>
+                <div><dt>Recommended scope</dt><dd data-carry="scope">Tied-back steel sheet piling with a concrete cap</dd></div>
               </dl>
               <div class="field">
                 <label for="area-town">Town</label>
@@ -122,8 +126,8 @@
     </section>
         <section class="band">
           <div class="container split">
-            <div><h2>Shoreline work in Port Clinton</h2><ul class="index"><li><a href="../services/armor-stone-revetments.html"><b>Armor Stone Revetments &amp; Riprap</b><span>$420–$950 / linear ft</span></a></li><li><a href="../services/steel-sheet-piling-seawalls.html"><b>Steel Sheet Piling &amp; Concrete Caps</b><span>$650–$1,350 / linear ft</span></a></li><li><a href="../services/seawall-sinkhole-void-repair.html"><b>Seawall Crack, Tie-Back &amp; Sinkhole Stabilization</b><span>$3,800–$18,000 typical</span></a></li><li><a href="../services/breakwalls-groins-piers.html"><b>Breakwalls, Groins &amp; Heavy Marine Piers</b><span>$18,000–$90,000+</span></a></li><li><a href="../services/bluff-drainage-erosion-control.html"><b>Bluff Stabilization &amp; Lakefront Drainage</b><span>$8,500–$35,000+</span></a></li></ul></div>
-            <div><h2>Port Clinton questions</h2><div style="margin-top:1.25rem"><div class="faq-list"><details name="a-faq"><summary>How much does seawall repair cost in Port Clinton, OH?</summary><p>In Port Clinton (Ottawa County), targeted sinkhole and tie-back repairs typically run $3,800–$18,000. New armor stone revetments run $420–$950 per foot and driven steel sheet piling runs $650–$1,350 per foot.</p></details><details name="a-faq"><summary>Are crane barges or land excavators used in Port Clinton?</summary><p>It depends on access. Tight bluff lots without side-yard access often need a barge, while wide lots and canals can usually be built from land.</p></details></div></div></div>
+            <div><h2>Shoreline work in Port Clinton</h2><p class="label" style="margin:1.25rem 0 -0.75rem">Work type and expected design life</p><ul class="index"><li><a href="../services/armor-stone-revetments.html"><b>Armor Stone Revetments &amp; Riprap</b><span>30–50+ years</span></a></li><li><a href="../services/steel-sheet-piling-seawalls.html"><b>Steel Sheet Piling &amp; Concrete Caps</b><span>35–50+ years</span></a></li><li><a href="../services/seawall-sinkhole-void-repair.html"><b>Seawall Crack, Tie-Back &amp; Sinkhole Stabilization</b><span>Adds 10–25 years to a sound wall</span></a></li><li><a href="../services/breakwalls-groins-piers.html"><b>Breakwalls, Groins &amp; Heavy Marine Piers</b><span>40+ years</span></a></li><li><a href="../services/bluff-drainage-erosion-control.html"><b>Bluff Stabilization &amp; Lakefront Drainage</b><span>25–40+ years</span></a></li></ul><p class="quote-note">The independent marine contractor writes your quote on site, based on bluff height, wave fetch, and barge or land access. Just budgeting? See <a href="../pricing-guide.html">general Ohio shoreline planning ranges</a>.</p></div>
+            <div><h2>Port Clinton questions</h2><div style="margin-top:1.25rem"><div class="faq-list"><details name="a-faq"><summary>How much does seawall repair cost in Port Clinton, OH?</summary><p>The independent marine contractor sets the price in a written quote after visiting your Port Clinton property. Bluff height, wave fetch, wall type, and barge or land access all affect it.</p></details><details name="a-faq"><summary>Are crane barges or land excavators used in Port Clinton?</summary><p>It depends on access. Tight bluff lots without side-yard access often need a barge, while wide lots and canals can usually be built from land.</p></details></div></div></div>
           </div>
         </section>
         </main>
@@ -146,7 +150,7 @@
           <li><a href="../partners.html">For marine contractors</a></li>
         </ul>
       </div>
-      <div class="legal">&copy; 2026 Lake Erie Seawall &amp; Shoreline Repair. Prices are planning ranges, not quotes. All engineering, permitting and construction is performed by independent marine contractors.</div>
+      <div class="legal">&copy; 2026 Lake Erie Seawall &amp; Shoreline Repair. We are a referral service and do not set prices. All quotes, engineering, permitting and construction are handled by independent marine contractors.</div>
     </div>
   </footer>
   <script src="../assets/app.js" defer></script>

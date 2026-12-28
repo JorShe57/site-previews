@@ -1,6 +1,7 @@
-/* Pump-out estimator + accessible form validation */
+/* Pumping schedule + accessible form validation */
 (() => {
-  const DATA = {"years": {"1000": [12.4, 5.9, 3.7, 2.6, 2.0, 1.5, 1.2, 1.0], "1250": [15.6, 7.5, 4.8, 3.4, 2.6, 2.0, 1.7, 1.4], "1500": [18.9, 9.1, 5.9, 4.2, 3.3, 2.6, 2.1, 1.7]}, "pump": [385, 675], "dig": [75, 175], "digText": "$75–$175", "riserText": "$250–$450"};
+  const YEARS = {"1000": [12.4, 5.9, 3.7, 2.6, 2.0, 1.5, 1.2, 1.0], "1250": [15.6, 7.5, 4.8, 3.4, 2.6, 2.0, 1.7, 1.4], "1500": [18.9, 9.1, 5.9, 4.2, 3.3, 2.6, 2.1, 1.7]};
+  const TIPS = {"grade": "Lids at lawn level mean nobody has to dig. Keep them bolted down and clear of mulch and soil.", "buried": "Buried lids have to be dug up at every pump-out. Ask your contractor for a one-time riser quote at your next visit."};
   const PHONE = '(330) 555-0163';
 
   const people = document.getElementById('e-people');
@@ -8,32 +9,21 @@
   const lids = document.getElementById('e-lids');
   if (people && tank && lids) {
     const $ = (id) => document.getElementById(id);
-    const money = (n) => '$' + (Math.round(n / 5) * 5).toLocaleString('en-US');
-    const span = (lo, hi) => money(lo) + '–' + money(hi);
     let timer;
     const update = (announce) => {
       const n = Number(people.value);
-      const years = DATA.years[tank.value][n - 1];
-      const buried = lids.value === 'buried';
-      const lo = DATA.pump[0] + (buried ? DATA.dig[0] : 0);
-      const hi = DATA.pump[1] + (buried ? DATA.dig[1] : 0);
+      const years = YEARS[tank.value][n - 1];
       const who = n === 8 ? '8 or more people' : n + (n === 1 ? ' person' : ' people');
       const often = years === 1 ? 'Pump about every year' : 'Pump about every ' + years.toFixed(1).replace('.0', '') + ' years';
       $('e-people-out').textContent = who;
       people.setAttribute('aria-valuetext', who);
       $('e-often').textContent = often;
-      $('e-visit').textContent = span(lo, hi);
-      $('e-three').textContent = span(lo * 3 / years, hi * 3 / years);
-      $('e-year').textContent = span(lo / years, hi / years);
-      $('e-tip').textContent = buried
-        ? 'Digging is ' + DATA.digText + ' of each visit. Risers cost ' + DATA.riserText + ' once and end that charge.'
-        : years > 3
-          ? 'Even with a long gap between pump-outs, have the tank checked every 3 years.'
-          : 'Heavy garbage disposal use fills the tank faster, so plan on pumping sooner.';
+      $('e-check').textContent = years > 3 ? 'Every 3 years' : 'At each pump-out';
+      $('e-tip').textContent = TIPS[lids.value];
       if (announce) {
         clearTimeout(timer);
         timer = setTimeout(() => {
-          $('e-live').textContent = often + '. ' + $('e-three').textContent + ' over 3 years, or ' + $('e-year').textContent + ' a year.';
+          $('e-live').textContent = often + '. Check the filter once a year. ' + TIPS[lids.value];
         }, 500);
       }
     };

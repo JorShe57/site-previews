@@ -34,6 +34,7 @@ img { max-width: 100%; height: auto; display: block; }
 .num { white-space: nowrap; }
 h1, h2, h3 { font-variant-numeric: lining-nums; }
 .price { font-family: var(--slab); font-weight: 700; font-size: 1.75rem; line-height: 1.1; white-space: nowrap; }
+.tag { font-family: var(--slab); font-weight: 700; font-size: 1.375rem; line-height: 1.15; white-space: nowrap; font-variant-numeric: lining-nums; }
 
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
@@ -68,7 +69,7 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(
 nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 nav a.tel { font-weight: 600; color: var(--green); }
 
-/* Price board */
+/* Service & scheduling board (the cost guide reuses it for planning averages) */
 .hero-head { padding-block: 2.5rem 2.25rem; }
 .hero-head p { font-size: 1.25rem; margin: 1rem 0 0; }
 .board-panel { background: var(--green); color: var(--white); padding-block: 1.25rem; }
@@ -90,7 +91,8 @@ nav a.tel { font-weight: 600; color: var(--green); }
   .board a { display: block; padding-block: 0.8rem; }
   .board .name { font-size: 1.375rem; }
   .board .leader { display: none; }
-  .board .price { display: block; margin-top: 0.3rem; }
+  .board .price, .board .tag { display: block; margin-top: 0.3rem; }
+  .board .tag { white-space: normal; }
   .board-foot .btn { width: 100%; }
 }
 
@@ -103,11 +105,12 @@ figcaption { font-size: 1rem; padding: 0.6rem 1.5rem 0; }
 .riser-copy h2 { margin-bottom: 1rem; }
 @media (max-width: 900px) { .riser { grid-template-columns: 1fr; } .riser-copy { padding: 1.75rem 1.5rem 3rem; } }
 
-/* Dotted price lines, shared by riser story, estimator, footer */
+/* Dotted leader lines, shared by riser story, pumping schedule, cost guide, footer */
 .lines { margin: 0 0 1.5rem; padding: 0; list-style: none; }
 .lines > * { display: flex; align-items: baseline; gap: 0.6rem; padding-block: 0.4rem; }
 .lines dt, .lines dd { margin: 0; }
 .lines .price { font-size: 1.5rem; }
+.lines .tag { font-size: 1.25rem; }
 
 section.band { padding-block: 4.5rem; }
 section.mint { background: var(--mint); }
@@ -120,7 +123,7 @@ section.mint { background: var(--mint); }
 .stack ul, .stack ol { margin: 0 0 1rem; padding-left: 1.25rem; max-width: 62ch; }
 .stack li + li { margin-top: 0.6rem; }
 
-/* Estimator */
+/* Pumping schedule */
 .est-controls { margin-top: 1.75rem; }
 .range-head { display: flex; justify-content: space-between; gap: 1rem; }
 .range-head output { font-weight: 600; }
@@ -130,7 +133,7 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 .est-answer .lines { margin-bottom: 1rem; color: var(--green); }
 .est-answer .lines dt { color: var(--ink); }
 .est-answer p:last-child { margin: 0; }
-@media (max-width: 480px) { .est-answer { padding: 1.25rem; } .lines .price { font-size: 1.3rem; } }
+@media (max-width: 480px) { .est-answer { padding: 1.25rem; } .lines .price { font-size: 1.3rem; } .lines .tag { font-size: 1.125rem; } }
 
 /* Service card form */
 .service-card { background: var(--mint); border-radius: var(--r); padding: 1.75rem; }
@@ -170,8 +173,9 @@ input[type="text"], input[type="tel"], select {
 .page-head { background: var(--mint); padding-block: 1.5rem 3rem; }
 .crumb { font-size: 1rem; margin-bottom: 1.75rem; }
 .page-head .lead { font-size: 1.25rem; margin: 1rem 0 0; }
-.page-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; margin: 1.5rem 0; }
-.page-price .price { font-size: clamp(2rem, 4.5vw, 2.75rem); color: var(--green); }
+.page-tag { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; margin: 1.5rem 0; }
+.page-tag .tag { font-size: clamp(1.5rem, 3.4vw, 2rem); color: var(--green); white-space: normal; }
+.disclaimer { margin: 0 0 2rem; max-width: none; padding: 1rem 1.25rem; background: var(--mint); border: 2px solid var(--green); border-radius: var(--r); font-size: 1.1875rem; font-weight: 600; color: var(--green); }
 
 /* Footer */
 footer { background: var(--green); color: var(--white); padding-block: 2.75rem 2rem; font-size: 1.0625rem; }
@@ -180,11 +184,12 @@ footer a { color: var(--white); }
 footer .lines { margin: 0; }
 footer .lines a { text-decoration: none; }
 footer .lines a:hover { text-decoration: underline; }
-footer .lines .price { font-size: 1.25rem; }
+footer .lines .tag { font-size: 1.125rem; }
+.foot-note { margin: 1rem 0 0; }
 footer h2 { color: var(--white); font-size: 1.5rem; margin-bottom: 0.5rem; }
 .foot-phone { font-family: var(--slab); font-weight: 700; font-size: 2.25rem; line-height: 1.1; text-decoration: none; white-space: nowrap; }
 .foot-links { list-style: none; margin: 1rem 0 0; padding: 0; }
 .foot-links a { display: inline-block; padding-block: 0.3rem; }
 .legal { margin: 2rem 0 0; font-size: 1rem; color: var(--mint); max-width: 90ch; }
 @media (max-width: 760px) { .foot-top { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 480px) { footer .lines .price { font-size: 1.125rem; } }
+@media (max-width: 480px) { footer .lines .tag { font-size: 1rem; } }

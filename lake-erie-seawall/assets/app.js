@@ -1,16 +1,8 @@
-/* Linear-foot estimator, carry-over into the request form, accessible validation */
+/* Shoreline scope matcher, carry-over into the request form, accessible validation */
 (() => {
-  const RATES = {"armor": {"low": 420, "high": 950, "name": "Armor stone revetment", "permit": "ODNR and USACE, regional or joint"}, "steel": {"low": 650, "high": 1350, "name": "Steel sheet piling + cap", "permit": "USACE Buffalo District and ODNR"}, "repair": {"low": 150, "high": 360, "min": 3800, "name": "Tie-back & sinkhole repair", "permit": "Often a faster maintenance review"}, "break": {"low": 850, "high": 1650, "name": "Offshore breakwall", "permit": "Full joint ODNR and USACE review"}, "bluff": {"low": 8500, "high": 35000, "flat": true, "name": "Bluff drainage & stabilization", "permit": "Depends on work at the toe"}};
-  // Position inside the published per-foot range, so an estimate can never leave it.
-  const BANDS = { unsure: [0, 1], calm: [0, 0.5], moderate: [0.25, 0.75], high: [0.5, 1] };
-  const NOTES = {
-    unsure: 'This is the full published range. Pick an exposure to narrow it.',
-    calm: 'Sheltered water: we assume the lower half of the range.',
-    moderate: 'Some open water: we assume the middle of the range.',
-    high: 'Open lake: we assume the upper half, for heavier stone or barge access.'
-  };
+  const WALLS = {"armor": {"name": "Armor stone revetment", "life": "30–50+ years", "permit": "ODNR Shore Structure Permit and USACE Buffalo District, regional or joint review.", "access": {"unsure": "Land excavator where there is side-yard access, crane barge where there isn't.", "calm": "Usually a land excavator. A small barge where there is no side yard.", "moderate": "Land excavator where the side yard allows it, crane barge where it doesn't.", "high": "Long-reach land excavator on low banks, crane barge on tall or tight bluff lots."}, "match": {"unsure": ["Armor stone revetment with filter fabric and a keyed toe", "Stone size depends on exposure. Pick one to narrow this."], "calm": ["Light stone revetment, or compare vertical steel", "Sheltered water rarely needs heavy stone, and vertical steel keeps more yard on a canal lot."], "moderate": ["Armor stone revetment with filter fabric and a keyed toe", "Bay waves still scour the base, so the toe stone does much of the work."], "high": ["Heavy armor stone revetment with bedding stone and a deep keyed toe", "Sloped boulders absorb open-lake waves and shift with ice instead of cracking."]}}, "steel": {"name": "Steel sheet piling + cap", "life": "35–50+ years", "permit": "USACE Buffalo District and ODNR, usually as a joint review.", "access": {"unsure": "Land excavator where there is side-yard access, crane barge where there isn't.", "calm": "Usually a land excavator. A small barge where there is no side yard.", "moderate": "Land excavator where the side yard allows it, crane barge where it doesn't.", "high": "Long-reach land excavator on low banks, crane barge on tall or tight bluff lots."}, "match": {"unsure": ["Tied-back steel sheet piling with a concrete cap", "Exposure decides whether the base needs stone. Pick one to narrow this."], "calm": ["Tied-back steel sheet piling with a concrete cap", "Vertical steel suits canals: no yard lost, and boats can tie up at the wall."], "moderate": ["Tied-back steel sheet piling with a concrete cap and toe stone", "Toe stone protects the base where bay waves can scour it."], "high": ["Compare armor stone first, or steel with heavy toe stone", "A vertical wall throws open-lake waves back down at its own base."]}}, "repair": {"name": "Tie-back & sinkhole repair", "life": "Adds 10–25 years to a sound wall", "permit": "In-kind repairs may qualify for a faster Regional General Permit. USACE Buffalo District and ODNR confirm.", "access": {"unsure": "Often compact land equipment from the yard. Toe stone may need a barge.", "calm": "Usually compact land equipment working from the yard.", "moderate": "Compact land equipment for anchors. Toe stone may need a barge.", "high": "Land equipment for anchors, often a crane barge for toe stone."}, "match": {"unsure": ["Tie-back anchors and void fill, with a toe inspection", "Exposure decides how much toe stone to add. Pick one to narrow this."], "calm": ["Tie-back anchors and void fill behind the existing wall", "In sheltered water, soil loss behind the wall is usually the main problem."], "moderate": ["Tie-back anchors, void fill and toe stone", "Toe stone slows the scour that undermines the wall again."], "high": ["Tie-back anchors, void fill and heavy toe stone, if the wall is still sound", "Open-lake walls need a soundness check before anyone repairs them."]}}, "break": {"name": "Offshore breakwall", "life": "40+ years", "permit": "Full joint ODNR and USACE Buffalo District review, typically 3–6 months.", "access": {"unsure": "Crane barge, because the work is offshore.", "calm": "Crane barge, because the work is offshore.", "moderate": "Crane barge, because the work is offshore.", "high": "Crane barge, because the work is offshore."}, "match": {"unsure": ["Engineered stone breakwall, sized after a wave study", "Exposure decides whether you need one at all. Pick one to narrow this."], "calm": ["Start with the shore wall. A breakwall is rarely needed here", "Sheltered water seldom has the waves to justify an offshore structure."], "moderate": ["Low stone breakwall or groin, paired with the shore wall", "Often worth comparing with a stronger shore wall first."], "high": ["Engineered stone breakwall set offshore", "It breaks storm waves before they reach the bluff."]}}, "bluff": {"name": "Bluff drainage & stabilization", "life": "25–40+ years", "permit": "Depends on the toe. Stone below the high water mark brings in ODNR and USACE Buffalo District.", "access": {"unsure": "Land excavator from the top for drainage. Toe stone may need a barge.", "calm": "Usually a land excavator working from the top of the bank.", "moderate": "Land excavator from the top. Toe stone may need a barge.", "high": "Long-reach excavator from the top, often a crane barge at the toe."}, "match": {"unsure": ["Upslope drainage and regrading, with toe protection", "Exposure decides how heavy the toe stone is. Pick one to narrow this."], "calm": ["Upslope drainage and regrading, with light toe protection", "With little wave attack, groundwater is the likelier cause."], "moderate": ["Upslope drainage, regrading and a stone toe", "This handles water from behind and waves from in front."], "high": ["Upslope drainage, regrading and a heavy armor stone toe", "Open-lake waves cut the toe while groundwater loosens the slope above."]}}};
+  const LENGTH_NOTES = [[50, "On a short run, ask whether a neighbor wants work done too, so you can share the equipment."], [145, ""], [250, "A run this long needs room to stage material and equipment."]];
   const $ = (id) => document.getElementById(id);
-  const money = (n) => '$' + (Math.round(n / 50) * 50).toLocaleString('en-US');
 
   const announcer = document.createElement('div');
   announcer.setAttribute('aria-live', 'polite');
@@ -22,8 +14,8 @@
     timer = setTimeout(() => { announcer.textContent = text; }, 600);
   };
 
-  // 1. Estimator
-  const feet = $('est-feet'), wall = $('est-wall'), exposure = $('est-exp');
+  // 1. Scope matcher
+  const feet = $('match-feet'), wall = $('match-wall'), exposure = $('match-exp');
   if (feet && wall && exposure) {
     const show = (key, text) => {
       document.querySelectorAll('[data-carry="' + key + '"]').forEach((el) => {
@@ -32,26 +24,21 @@
     };
     const update = (userAction) => {
       const ft = Number(feet.value);
-      const r = RATES[wall.value];
-      const [a, b] = BANDS[exposure.value];
-      const at = (p) => r.low + (r.high - r.low) * p;
-      const range = r.flat
-        ? money(r.low) + ' – ' + money(r.high) + '+'
-        : money(Math.max(r.min || 0, ft * at(a))) + ' – ' + money(Math.max(r.min || 0, ft * at(b)));
+      const w = WALLS[wall.value];
+      const [scope, why] = w.match[exposure.value];
       feet.setAttribute('aria-valuetext', ft + ' feet');
-      $('est-feet-val').textContent = ft + ' ft';
-      $('est-range').textContent = range;
-      $('est-rate').textContent = r.flat
-        ? 'Priced by the site, not by the foot'
-        : '$' + Math.round(at(a)).toLocaleString('en-US') + '–$' + Math.round(at(b)).toLocaleString('en-US') + ' per foot';
-      $('est-note').textContent = r.flat ? 'Bluff height and drainage decide this one.' : NOTES[exposure.value];
-      $('est-permit').textContent = r.permit;
+      $('match-feet-val').textContent = ft + ' ft';
+      $('match-scope').textContent = scope;
+      $('match-why').textContent = why;
+      $('match-life').textContent = w.life;
+      $('match-permit').textContent = w.permit;
+      $('match-access').textContent = (w.access[exposure.value] + ' ' + LENGTH_NOTES.find(([limit]) => ft <= limit)[1]).trim();
       document.querySelectorAll('[data-wall]').forEach((el) => { el.hidden = el.dataset.wall !== wall.value; });
       show('footage', ft + ' ft');
-      show('wall', r.name);
+      show('wall', w.name);
       show('exposure', exposure.selectedOptions[0].dataset.short);
-      show('range', range);
-      if (userAction) announce('Estimated range ' + range);
+      show('scope', scope);
+      if (userAction) announce(ft + ' feet. Recommended: ' + scope);
     };
     [feet, wall, exposure].forEach((el) => el.addEventListener('input', () => update(true)));
     update(false);

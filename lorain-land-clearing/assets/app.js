@@ -38,11 +38,14 @@
     });
     form.addEventListener('invalid', (e) => syncAria(e.target, false), true);
 
-    // CSS reveals the price and form; this tells screen reader users that it happened.
+    // CSS reveals the recommended method and form; this tells screen reader users that it happened.
     form.addEventListener('change', (e) => {
       if (e.target.name !== 'acreage') return;
-      const price = form.querySelector(`.result[data-for="${e.target.id}"] .result-price`);
-      if (price) announce(`${e.target.value}: ${price.textContent.trim()}. Quote form is open below.`);
+      const result = form.querySelector(`.result[data-for="${e.target.id}"]`);
+      if (!result) return;
+      const machine = result.querySelector('.result-machine').textContent.trim();
+      const time = result.querySelector('.result-time').textContent.trim();
+      announce(`${e.target.value}: ${machine}. ${time}. Quote form is open below.`);
     });
 
     form.addEventListener('submit', async (e) => {

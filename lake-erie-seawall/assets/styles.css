@@ -143,7 +143,7 @@ a { color: var(--magenta); text-underline-offset: 0.18em; }
 .head { max-width: 44rem; margin-bottom: 2rem; }
 .head p { margin: 0.9rem 0 0; font-size: 1.125rem; }
 
-/* Estimator + form: one sheet, one flow */
+/* Scope matcher + form: one sheet, one flow */
 .flow { display: grid; grid-template-columns: 1.12fr 0.88fr; background: var(--white); border: var(--rule); }
 .flow > * { padding: clamp(1.2rem, 2.6vw, 2rem); min-width: 0; }
 .flow > * + * { border-left: var(--rule); }
@@ -167,17 +167,22 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20p
 input[type="range"]::-moz-range-thumb { width: 20px; height: 36px; background: var(--magenta); border: 2px solid var(--white); outline: 1px solid var(--magenta); }
 .scale { display: flex; justify-content: space-between; margin-bottom: 1.25rem; }
 .result { border-top: var(--rule); margin-top: 1.6rem; padding-top: 1.25rem; }
-.result output { display: block; font-size: clamp(1.45rem, 3.1vw, 2.15rem); line-height: 1.2; letter-spacing: -0.03em; margin: 0.2rem 0 0.6rem; }
+.result output { display: block; font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.3; letter-spacing: -0.02em; margin: 0.2rem 0 0.6rem; }
 .result p { margin: 0 0 0.35rem; }
+.result .quote-note { margin-top: 1rem; }
+.result .specs { margin-top: 1rem; border-bottom: var(--rule); }
+.result .specs div { padding-inline: 0; }
 .wall-drawing { max-width: 340px; margin-top: 1.25rem; border: var(--rule); }
 @media (max-width: 900px) { .wall-drawing { display: none; } }
 
 .carry { margin: 0 0 1.4rem; border: 1px solid var(--magenta); }
-.carry div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; padding: 0.45rem 0.75rem; }
+.carry div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.75rem; padding: 0.45rem 0.75rem; }
 .carry div + div { border-top: 1px solid var(--water); }
 .carry dt { font-size: 0.95rem; }
 .carry dd { margin: 0; font: 500 0.875rem/1.55 var(--mono); }
 .referral { margin: 0 0 1.25rem; }
+.disclaimer { border: 2px solid var(--magenta); padding: 1rem 1.25rem; margin: 0 0 2rem; font-size: 1.125rem; font-weight: 600; }
+.quote-note { margin: 1.25rem 0 0; }
 .notice { border: 1px dashed var(--ink); padding: 0.7rem 0.85rem; margin: 0 0 1.25rem; font-size: 1rem; }
 form .btn { width: 100%; }
 .trap { position: absolute; left: -9999px; }
