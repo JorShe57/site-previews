@@ -1,110 +1,128 @@
-/* Interactive Seawall Cost Estimator + Modern Web Guidance Accessible Validation */
+/* Linear-foot estimator, carry-over into the request form, accessible validation */
 (() => {
-  // 1. Seawall linear-foot estimator
-  const lenEl = document.getElementById('est-feet');
-  const wallEl = document.getElementById('est-wall');
-  const expEl = document.getElementById('est-exp');
-  if (lenEl && wallEl && expEl) {
-    const rates = {
-      armor:   { low: 420, high: 880, name: 'Armor Stone Revetment', life: '30–50+ years', permit: 'ODNR + USACE Regional/Joint Permit' },
-      steel:   { low: 650, high: 1320, name: 'Steel Sheet Piling + Cap', life: '35–50+ years', permit: 'USACE Buffalo District + ODNR' },
-      repair:  { low: 140, high: 360, name: 'Tie-Back & Void Stabilization', life: '+10–25 yrs added', permit: 'Often Maintenance / Fast-Track' },
-      break:   { low: 850, high: 1650, name: 'Offshore Limestone Breakwall', life: '40+ years', permit: 'Full Joint ODNR / USACE / Engineer' }
-    };
-    const mult = { calm: 0.9, moderate: 1.0, high: 1.22 };
-    const fmt = (n) => '$' + Math.round(n / 100) * 100;
-    const fmtComma = (n) => '$' + (Math.round(n / 100) * 100).toLocaleString('en-US');
-
-    const update = () => {
-      const ft = Number(lenEl.value);
-      const r = rates[wallEl.value] || rates.armor;
-      const m = mult[expEl.value] || 1.0;
-      document.getElementById('est-feet-val').textContent = ft + ' linear ft';
-      const lo = Math.max(3500, ft * r.low * m);
-      const hi = Math.max(6500, ft * r.high * m);
-      document.getElementById('est-range').textContent = fmtComma(lo) + ' – ' + fmtComma(hi);
-      document.getElementById('est-life').textContent = r.life;
-      document.getElementById('est-permit').textContent = r.permit;
-      document.getElementById('est-note').textContent =
-        expEl.value === 'high'
-          ? 'Exposed open-lake fetch requires heavier 3–5 ton limestone toe stone or barge mobilization.'
-          : 'Estimated installed range for Lake Erie Ohio shoreline (includes materials & standard crew mobilization).';
-    };
-    [lenEl, wallEl, expEl].forEach((el) => el.addEventListener('input', update));
-    update();
-  }
-
-  // 2. Accessible post-interaction validation & ARIA sync
-  const linkError = (el, shown) => {
-    const errorId = el.dataset.error;
-    if (!errorId) return;
-    const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
-    if (shown) ids.push(errorId);
-    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
-    else el.removeAttribute('aria-describedby');
+  const RATES = {"armor": {"low": 420, "high": 950, "name": "Armor stone revetment", "permit": "ODNR and USACE, regional or joint"}, "steel": {"low": 650, "high": 1350, "name": "Steel sheet piling + cap", "permit": "USACE Buffalo District and ODNR"}, "repair": {"low": 150, "high": 360, "min": 3800, "name": "Tie-back & sinkhole repair", "permit": "Often a faster maintenance review"}, "break": {"low": 850, "high": 1650, "name": "Offshore breakwall", "permit": "Full joint ODNR and USACE review"}, "bluff": {"low": 8500, "high": 35000, "flat": true, "name": "Bluff drainage & stabilization", "permit": "Depends on work at the toe"}};
+  // Position inside the published per-foot range, so an estimate can never leave it.
+  const BANDS = { unsure: [0, 1], calm: [0, 0.5], moderate: [0.25, 0.75], high: [0.5, 1] };
+  const NOTES = {
+    unsure: 'This is the full published range. Pick an exposure to narrow it.',
+    calm: 'Sheltered water: we assume the lower half of the range.',
+    moderate: 'Some open water: we assume the middle of the range.',
+    high: 'Open lake: we assume the upper half, for heavier stone or barge access.'
   };
+  const $ = (id) => document.getElementById(id);
+  const money = (n) => '$' + (Math.round(n / 50) * 50).toLocaleString('en-US');
+
   const announcer = document.createElement('div');
   announcer.setAttribute('aria-live', 'polite');
   announcer.className = 'visually-hidden';
   document.body.append(announcer);
+  let timer;
+  const announce = (text) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { announcer.textContent = text; }, 600);
+  };
 
-  const syncAria = (el, announce = false) => {
-    if (!el.matches?.('input, select, textarea') || el.type === 'radio') return;
-    const bad = CSS.supports('selector(:user-invalid)') ? el.matches(':user-invalid') : !el.validity.valid;
-    el.setAttribute('aria-invalid', bad ? 'true' : 'false');
-    el.classList.toggle('user-invalid-fallback', bad);
-    linkError(el, bad);
-    if (bad && announce && el.dataset.error) {
-      const err = document.getElementById(el.dataset.error);
-      if (err) setTimeout(() => { announcer.textContent = err.textContent.trim(); }, 350);
-    }
+  // 1. Estimator
+  const feet = $('est-feet'), wall = $('est-wall'), exposure = $('est-exp');
+  if (feet && wall && exposure) {
+    const show = (key, text) => {
+      document.querySelectorAll('[data-carry="' + key + '"]').forEach((el) => {
+        if (el.matches('input')) el.value = text; else el.textContent = text;
+      });
+    };
+    const update = (userAction) => {
+      const ft = Number(feet.value);
+      const r = RATES[wall.value];
+      const [a, b] = BANDS[exposure.value];
+      const at = (p) => r.low + (r.high - r.low) * p;
+      const range = r.flat
+        ? money(r.low) + ' – ' + money(r.high) + '+'
+        : money(Math.max(r.min || 0, ft * at(a))) + ' – ' + money(Math.max(r.min || 0, ft * at(b)));
+      feet.setAttribute('aria-valuetext', ft + ' feet');
+      $('est-feet-val').textContent = ft + ' ft';
+      $('est-range').textContent = range;
+      $('est-rate').textContent = r.flat
+        ? 'Priced by the site, not by the foot'
+        : '$' + Math.round(at(a)).toLocaleString('en-US') + '–$' + Math.round(at(b)).toLocaleString('en-US') + ' per foot';
+      $('est-note').textContent = r.flat ? 'Bluff height and drainage decide this one.' : NOTES[exposure.value];
+      $('est-permit').textContent = r.permit;
+      show('footage', ft + ' ft');
+      show('wall', r.name);
+      show('exposure', exposure.selectedOptions[0].dataset.short);
+      show('range', range);
+      if (userAction) announce('Estimated range ' + range);
+    };
+    [feet, wall, exposure].forEach((el) => el.addEventListener('input', () => update(true)));
+    update(false);
+  }
+
+  // 2. Validation: errors appear after a visitor leaves a field or submits
+  const setError = (el, bad) => {
+    const id = el.dataset.error;
+    el.classList.toggle('is-invalid', bad);
+    el.setAttribute('aria-invalid', String(bad));
+    if (!id) return;
+    const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((x) => x && x !== id);
+    if (bad) ids.push(id);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+  };
+  const checkDigits = (el) => {
+    if (el.type !== 'tel') return;
+    const digits = el.value.replace(/[^0-9]/g, '').length;
+    el.setCustomValidity(el.value && digits < 10 ? 'Enter a 10-digit phone number.' : '');
   };
 
   document.querySelectorAll('form.lead-form').forEach((form) => {
-    form.querySelectorAll('input, select, textarea').forEach((el) => {
-      if (el.type !== 'hidden' && el.type !== 'radio') el.setAttribute('aria-invalid', 'false');
+    const fields = [...form.querySelectorAll('[data-error]')];
+    const btn = form.querySelector('button[type="submit"]');
+    const status = form.querySelector('.form-status');
+    const say = (kind, text) => { status.className = 'form-status ' + kind; status.textContent = text; };
+
+    fields.forEach((el) => {
+      let touched = false;
+      el.addEventListener('input', () => {
+        touched = true;
+        checkDigits(el);
+        if (el.classList.contains('is-invalid')) setError(el, !el.validity.valid);
+      });
+      el.addEventListener('blur', () => {
+        if (!touched) return;
+        checkDigits(el);
+        setError(el, !el.validity.valid);
+        if (!el.validity.valid) announce($(el.dataset.error).textContent);
+      });
     });
-    form.addEventListener('blur', (e) => syncAria(e.target, true), true);
-    form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') syncAria(e.target, false); });
-    form.addEventListener('invalid', (e) => syncAria(e.target, false), true);
 
     form.addEventListener('submit', async (e) => {
-      if (!form.checkValidity()) {
-        e.preventDefault();
-        const first = form.querySelector(':invalid');
-        if (first) first.focus();
+      e.preventDefault();
+      fields.forEach((el) => { checkDigits(el); setError(el, !el.validity.valid); });
+      const first = fields.find((el) => !el.validity.valid);
+      if (first) { first.focus(); return; }
+      if (form.elements.website_hp && form.elements.website_hp.value) return;
+
+      if (form.dataset.live !== 'true') {
+        say('bad', 'Preview mode: this form is not connected yet, so your request was not sent. Nobody has received your details.');
         return;
       }
-      e.preventDefault();
-      const honey = form.querySelector('input[name="website_hp"]');
-      if (honey && honey.value) return;
-      const btn = form.querySelector('button[type="submit"]');
-      const status = form.querySelector('.form-status');
-      const orig = btn.textContent;
+      const label = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Sending Inspection Request...';
-      const payload = Object.fromEntries(new FormData(form).entries());
-      payload.page_url = window.location.href;
-      payload.submitted_at = new Date().toISOString();
-      const endpoint = form.getAttribute('action') || '';
+      btn.textContent = 'Sending…';
       try {
-        if (endpoint && !endpoint.includes('REPLACE_WITH_FORMSPREE_ID')) {
-          const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
-          if (!res.ok) throw new Error('err');
-        } else {
-          const list = JSON.parse(localStorage.getItem('le_seawall_leads') || '[]');
-          list.push(payload);
-          localStorage.setItem('le_seawall_leads', JSON.stringify(list));
-        }
-        status.className = 'form-status show';
-        status.textContent = 'Request received. A Lake Erie marine construction specialist will follow up to schedule your shoreline assessment.';
-        form.reset();
+        const payload = Object.fromEntries(new FormData(form).entries());
+        payload.page_url = location.href;
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        say('ok', form.dataset.success);
+        fields.forEach((el) => { el.value = ''; setError(el, false); });
       } catch (_) {
-        status.className = 'form-status show';
-        status.textContent = 'Please call directly so we can review your shoreline project immediately.';
+        say('bad', 'Something went wrong and your request was not sent. Please try again or call us.');
       } finally {
         btn.disabled = false;
-        btn.textContent = orig;
+        btn.textContent = label;
       }
     });
   });

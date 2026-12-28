@@ -1,33 +1,44 @@
-/* Interactive Medina County Septic Estimator + Accessible Form Validation */
+/* Pump-out estimator + accessible form validation */
 (() => {
-  const svcEl = document.getElementById('m-svc');
-  const sysEl = document.getElementById('m-sys');
-  const pplEl = document.getElementById('m-ppl');
-  if (svcEl && sysEl && pplEl) {
-    const update = () => {
-      const s = svcEl.value, sys = sysEl.value, ppl = Number(pplEl.value);
-      let range = '$385 – $650', time = '2–4 days (same-day emergency)', tip = '';
-      if (s === 'pump') {
-        range = sys === 'aerobic' ? '$425 – $695' : '$385 – $625';
-        tip = ppl >= 5 ? 'With 5+ people, pump every 2 years to protect your leach field.' : 'Standard Medina County schedule: pump every 3 years and rinse the effluent filter.';
-      } else if (s === 'inspect') {
-        range = '$375 – $750'; time = '48–72 hours for real estate closings';
-        tip = 'Includes tank lid opening, baffle check, aerator/pump test, and lender-ready report.';
-      } else if (s === 'alarm') {
-        range = '$350 – $1,450'; time = 'Same-day / next-day dispatch';
-        tip = 'Silence the alarm buzzer, leave the breaker ON, and pause laundry until the tech checks the float/pump.';
-      } else if (s === 'replace') {
-        range = sys === 'mound' || sys === 'aerobic' ? '$18,000 – $28,000+' : '$12,000 – $18,500';
-        time = '2–6 weeks (soil evaluation + Medina County Health permit)';
-        tip = 'Medina County clay slopes frequently require engineered sand mounds or aerobic pretreatment.';
+  const DATA = {"years": {"1000": [12.4, 5.9, 3.7, 2.6, 2.0, 1.5, 1.2, 1.0], "1250": [15.6, 7.5, 4.8, 3.4, 2.6, 2.0, 1.7, 1.4], "1500": [18.9, 9.1, 5.9, 4.2, 3.3, 2.6, 2.1, 1.7]}, "pump": [385, 675], "dig": [75, 175], "digText": "$75–$175", "riserText": "$250–$450"};
+  const PHONE = '(330) 555-0163';
+
+  const people = document.getElementById('e-people');
+  const tank = document.getElementById('e-tank');
+  const lids = document.getElementById('e-lids');
+  if (people && tank && lids) {
+    const $ = (id) => document.getElementById(id);
+    const money = (n) => '$' + (Math.round(n / 5) * 5).toLocaleString('en-US');
+    const span = (lo, hi) => money(lo) + '–' + money(hi);
+    let timer;
+    const update = (announce) => {
+      const n = Number(people.value);
+      const years = DATA.years[tank.value][n - 1];
+      const buried = lids.value === 'buried';
+      const lo = DATA.pump[0] + (buried ? DATA.dig[0] : 0);
+      const hi = DATA.pump[1] + (buried ? DATA.dig[1] : 0);
+      const who = n === 8 ? '8 or more people' : n + (n === 1 ? ' person' : ' people');
+      const often = years === 1 ? 'Pump about every year' : 'Pump about every ' + years.toFixed(1).replace('.0', '') + ' years';
+      $('e-people-out').textContent = who;
+      people.setAttribute('aria-valuetext', who);
+      $('e-often').textContent = often;
+      $('e-visit').textContent = span(lo, hi);
+      $('e-three').textContent = span(lo * 3 / years, hi * 3 / years);
+      $('e-year').textContent = span(lo / years, hi / years);
+      $('e-tip').textContent = buried
+        ? 'Digging is ' + DATA.digText + ' of each visit. Risers cost ' + DATA.riserText + ' once and end that charge.'
+        : years > 3
+          ? 'Even with a long gap between pump-outs, have the tank checked every 3 years.'
+          : 'Heavy garbage disposal use fills the tank faster, so plan on pumping sooner.';
+      if (announce) {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          $('e-live').textContent = often + '. ' + $('e-three').textContent + ' over 3 years, or ' + $('e-year').textContent + ' a year.';
+        }, 500);
       }
-      document.getElementById('m-ppl-val').textContent = ppl + (ppl === 1 ? ' person' : ' people');
-      document.getElementById('m-range').textContent = range;
-      document.getElementById('m-time').textContent = time;
-      document.getElementById('m-tip').textContent = tip;
     };
-    [svcEl, sysEl, pplEl].forEach((el) => el.addEventListener('input', update));
-    update();
+    [people, tank, lids].forEach((el) => el.addEventListener('input', () => update(true)));
+    update(false);
   }
 
   const linkError = (el, shown) => {
@@ -38,68 +49,52 @@
     if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
     else el.removeAttribute('aria-describedby');
   };
-  const announcer = document.createElement('div');
-  announcer.setAttribute('aria-live', 'polite');
-  announcer.className = 'visually-hidden';
-  document.body.append(announcer);
-
-  const syncAria = (el, announce = false) => {
-    if (!el.matches?.('input, select, textarea') || el.type === 'radio') return;
-    const bad = CSS.supports('selector(:user-invalid)') ? el.matches(':user-invalid') : !el.validity.valid;
-    el.setAttribute('aria-invalid', bad ? 'true' : 'false');
-    el.classList.toggle('user-invalid-fallback', bad);
+  const nativeUserInvalid = CSS.supports('selector(:user-invalid)');
+  const syncAria = (el) => {
+    if (!el.matches?.('input, select') || !el.dataset.error) return;
+    const bad = nativeUserInvalid ? el.matches(':user-invalid') : !el.validity.valid;
+    el.setAttribute('aria-invalid', String(bad));
+    if (!nativeUserInvalid) el.classList.toggle('user-invalid-fallback', bad);
     linkError(el, bad);
-    if (bad && announce && el.dataset.error) {
-      const err = document.getElementById(el.dataset.error);
-      if (err) setTimeout(() => { announcer.textContent = err.textContent.trim(); }, 350);
-    }
   };
 
   document.querySelectorAll('form.lead-form').forEach((form) => {
-    form.querySelectorAll('input, select, textarea').forEach((el) => {
-      if (el.type !== 'hidden' && el.type !== 'radio') el.setAttribute('aria-invalid', 'false');
-    });
-    form.addEventListener('blur', (e) => syncAria(e.target, true), true);
-    form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') syncAria(e.target, false); });
-    form.addEventListener('invalid', (e) => syncAria(e.target, false), true);
+    form.addEventListener('blur', (e) => syncAria(e.target), true);
+    form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') syncAria(e.target); });
+    form.addEventListener('invalid', (e) => syncAria(e.target), true);
 
     form.addEventListener('submit', async (e) => {
+      e.preventDefault();
       if (!form.checkValidity()) {
-        e.preventDefault();
-        const first = form.querySelector(':invalid');
-        if (first) first.focus();
+        form.querySelector(':invalid')?.focus();
         return;
       }
-      e.preventDefault();
-      const honey = form.querySelector('input[name="website_hp"]');
-      if (honey && honey.value) return;
+      if (form.elements.website_hp?.value) return;
       const btn = form.querySelector('button[type="submit"]');
       const status = form.querySelector('.form-status');
-      const orig = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Sending Request...';
-      const payload = Object.fromEntries(new FormData(form).entries());
-      payload.page_url = window.location.href;
-      payload.submitted_at = new Date().toISOString();
+      const label = btn.textContent;
       const endpoint = form.getAttribute('action') || '';
+      const say = (text, failed) => { status.classList.toggle('failed', failed); status.textContent = text; };
+      say('', false);
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
       try {
-        if (endpoint && !endpoint.includes('REPLACE_WITH_FORMSPREE_ID')) {
-          const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
-          if (!res.ok) throw new Error('err');
-        } else {
-          const list = JSON.parse(localStorage.getItem('medina_septic_leads') || '[]');
-          list.push(payload);
-          localStorage.setItem('medina_septic_leads', JSON.stringify(list));
-        }
-        status.className = 'form-status show';
-        status.textContent = 'Request received. A county-registered Medina County septic specialist will call you shortly.';
+        /* Never tell someone their request arrived when it had nowhere to go. */
+        if (!endpoint || endpoint.includes('REPLACE_WITH')) throw new Error('Form endpoint not configured');
+        const payload = Object.fromEntries(new FormData(form).entries());
+        payload.page_url = window.location.href;
+        payload.submitted_at = new Date().toISOString();
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error('Form service returned ' + res.status);
+        say(form.dataset.success, false);
         form.reset();
-      } catch (_) {
-        status.className = 'form-status show';
-        status.textContent = 'Unable to send automatically — please call directly for same-day local scheduling.';
+        form.querySelectorAll('[aria-invalid]').forEach((el) => { el.removeAttribute('aria-invalid'); linkError(el, false); });
+      } catch (err) {
+        console.error(err);
+        say('Your request was not sent. Please call ' + PHONE + ' instead.', true);
       } finally {
         btn.disabled = false;
-        btn.textContent = orig;
+        btn.textContent = label;
       }
     });
   });

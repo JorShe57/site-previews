@@ -2,422 +2,548 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elev8 Digital | Stop Losing Local Calls &amp; Website Leads — Elyria &amp; Lorain County, OH</title>
-  <meta name="description" content="Proof-first website bug fixes, automated missed-call text-back, and 24/7 AI lead capture for local trades, clinics, and service businesses. Turn missed calls into booked jobs.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elev8 Digital | Website checks and fixes, with proof | Elyria, OH</title>
+  <meta name="description" content="I check local business websites for broken links, certificate errors and form problems, show you the evidence, and fix what's broken. One-time fixes from Jorden in Elyria, Ohio for $199.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:title" content="Your website is losing you jobs. Here's the proof.">
+  <meta property="og:description" content="Website checks and one-time fixes for local businesses, with before-and-after proof.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 80 76'%3E%3Cpath fill='%23fff' stroke='%23111' stroke-width='6' d='M3 3h66v66H3z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='20' d='M36 24L50 40L74 4'/%3E%3Cpath fill='none' stroke='%23C4281B' stroke-width='11' d='M30 30L46 48L74 4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Schibsted+Grotesk:wght@400;800&amp;display=swap">
+  <script>document.documentElement.classList.add('js');</script>
   <style>
     :root {
-      --bg: #0b1117;
-      --surface: #121a23;
-      --surface-light: #182330;
-      --ink: #f1f5f9;
-      --ink-muted: #9fb0c2;
-      --border: #263547;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --gold: #f59e0b;
-      --ok: #22c55e;
-      --error: #f87171;
-      --radius: 12px;
-      --maxw: 1120px;
+      --bond: #FFFFFF;
+      --ink: #111111;
+      --yellow: #FFF0A0;
+      --pink: #F6CBD5;
+      --redline: #C4281B; /* errors only, plus the check in the logo */
+      --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; /* evidence only */
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
+      margin: 0; background: var(--bond); color: var(--ink);
+      font: 400 1.0625rem/1.55 var(--sans);
     }
-    .visually-hidden:where(:not(:focus-within, :active)) {
-      position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
-      width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
-      border: 0 !important; white-space: nowrap !important;
-    }
-    a { color: var(--accent); }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 3px solid var(--gold); outline-offset: 2px;
-    }
-    .container { max-width: var(--maxw); margin-inline: auto; padding-inline: 1.25rem; }
+    h1, h2, h3 { font-weight: 800; margin: 0; text-wrap: balance; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.08; letter-spacing: -0.015em; }
+    h3 { font-size: 1.375rem; line-height: 1.2; }
+    p { margin: 0; text-wrap: pretty; }
+    strong { font-weight: 800; }
+    a { color: inherit; text-underline-offset: 0.18em; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 17, 23, 0.92);
-      backdrop-filter: blur(8px);
-      position: sticky; top: 0; z-index: 40;
-    }
-    .nav {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-block: 0.95rem; gap: 1rem; flex-wrap: wrap;
-    }
-    .brand { font-weight: 800; font-size: 1.15rem; color: #fff; text-decoration: none; letter-spacing: -0.02em; }
-    .brand span { color: var(--accent); }
-    nav ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; align-items: center; flex-wrap: wrap; }
-    nav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.95rem; }
-    nav a:hover { color: var(--accent); }
+    .wrap { width: min(100% - 2.5rem, 1120px); margin-inline: auto; }
+    .evidence { font-family: var(--mono); font-weight: 500; font-size: 0.9em; overflow-wrap: anywhere; }
+    .skip { position: absolute; left: 1rem; top: -5rem; background: var(--ink); color: var(--bond); padding: 0.75rem 1rem; z-index: 5; }
+    .skip:focus { top: 1rem; }
 
     .btn {
+      font: inherit;
+      font-size: 1.0625rem; font-weight: 800; line-height: 1.2;
       display: inline-flex; align-items: center; justify-content: center;
-      padding: 0.8rem 1.35rem; min-height: 48px; border-radius: 8px;
-      font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer;
-      border: 2px solid transparent; transition: background-color 0.15s ease;
+      min-height: 52px; padding: 0.75rem 1.5rem;
+      background: var(--ink); color: var(--bond);
+      border: 2px solid var(--ink); text-decoration: none; text-align: center; cursor: pointer;
     }
-    .btn-primary { background: var(--gold); color: #111; }
-    .btn-primary:hover { background: #d97706; color: #fff; }
-    .btn-secondary { background: var(--accent); color: #082032; }
-    .btn-secondary:hover { background: var(--accent-dark); color: #fff; }
-    .btn-outline { background: transparent; border-color: var(--border); color: var(--ink); }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:hover { background: var(--bond); color: var(--ink); }
+    .btn[disabled] { opacity: 0.6; cursor: progress; }
 
-    .hero { padding-block: 4rem 3.5rem; text-align: center; }
-    .pill {
-      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent);
-      padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
-      margin-bottom: 1rem;
+    /* Work-order paper: the mask punches the perforation, the parent's shadow inks its outline */
+    .paper { filter: drop-shadow(1px 0 0 var(--ink)) drop-shadow(-1px 0 0 var(--ink)) drop-shadow(0 1px 0 var(--ink)) drop-shadow(0 -1px 0 var(--ink)); }
+    .sheet {
+      background: var(--bond);
+      -webkit-mask:
+        linear-gradient(#000 0 0) 0 9px / 100% calc(100% - 9px) no-repeat,
+        radial-gradient(circle 5px at 50% 0, #0000 96%, #000) 50% 0 / 18px 9.5px repeat-x;
+      mask:
+        linear-gradient(#000 0 0) 0 9px / 100% calc(100% - 9px) no-repeat,
+        radial-gradient(circle 5px at 50% 0, #0000 96%, #000) 50% 0 / 18px 9.5px repeat-x;
     }
-    h1 { font-size: clamp(2.1rem, 4.5vw, 3.35rem); line-height: 1.12; letter-spacing: -0.03em; margin: 0 auto 1rem; max-width: 19ch; }
-    .hero p.lead { font-size: 1.15rem; color: var(--ink-muted); max-width: 60ch; margin: 0 auto 1.75rem; }
-    .hero-cta { display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
 
-    section.block { padding-block: 3.5rem; border-top: 1px solid var(--border); }
-    h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); margin: 0 0 0.65rem; letter-spacing: -0.02em; }
-    .sub { color: var(--ink-muted); margin: 0 0 2rem; max-width: 62ch; }
+    /* Header */
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.5rem; }
+    .brand { display: inline-flex; align-items: center; gap: 0.9rem; font-weight: 800; font-size: 1.375rem; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+    .brand svg { width: 48px; height: 48px; flex: none; }
+    .brand text { font-family: var(--sans); font-weight: 800; }
+    .top nav { display: flex; gap: 1.75rem; }
+    .top nav a { padding-block: 0.6rem; text-decoration: none; }
+    .top nav a:hover { text-decoration: underline; }
 
-    /* ROI Calculator */
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
-    @media (max-width: 820px) { .calc-grid { grid-template-columns: 1fr; } }
-    .panel {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.75rem;
-    }
-    .slider-row { margin-bottom: 1.35rem; }
-    .slider-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 0.35rem; }
-    .slider-val { color: var(--accent); }
-    input[type="range"] { width: 100%; accent-color: var(--gold); height: 28px; cursor: pointer; }
-    .roi-box {
-      background: linear-gradient(145deg, #132535, #0f1b26);
-      border: 1px solid #2b4c6b; border-radius: var(--radius); padding: 2rem;
-    }
-    .roi-num { font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 800; color: var(--gold); line-height: 1.1; }
-    .roi-label { color: var(--ink-muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
-    .roi-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1.25rem; }
-    .roi-stat strong { display: block; font-size: 1.35rem; color: var(--ok); }
-    .roi-stat span { font-size: 0.85rem; color: var(--ink-muted); }
+    /* Hero */
+    .hero { padding-block: 1rem 5rem; }
+    .hero h1 span { display: block; }
+    .hero .lead { margin-top: 1.25rem; max-width: 50rem; font-size: 1.1875rem; }
 
-    /* Gold / Silver / Bronze */
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.35rem; }
-    .tier {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 1.75rem; display: flex; flex-direction: column;
+    /* Form */
+    .check { margin-top: 1.75rem; max-width: 720px; }
+    .site-row { display: grid; grid-template-columns: 1fr auto; gap: 0 0.75rem; }
+    .site-row label { grid-column: 1 / -1; }
+    .site-row .error { grid-column: 1 / -1; }
+    label { font-weight: 800; }
+    .optional { font-weight: 400; }
+    .field label, .site-row label { display: block; margin-bottom: 0.4rem; }
+    input:not([type="range"]), textarea {
+      font: inherit; width: 100%; min-height: 52px; padding: 0.7rem 0.9rem;
+      background: var(--bond); color: var(--ink); border: 2px solid var(--ink);
     }
-    .tier.featured { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); background: var(--surface-light); }
-    .tier-badge {
-      display: inline-block; align-self: flex-start; font-size: 0.78rem; font-weight: 800;
-      text-transform: uppercase; letter-spacing: 0.05em; padding: 0.25rem 0.65rem;
-      border-radius: 999px; background: rgba(245, 158, 11, 0.16); color: var(--gold); margin-bottom: 0.75rem;
-    }
-    .tier h3 { margin: 0 0 0.35rem; font-size: 1.35rem; }
-    .tier .price { font-size: 2rem; font-weight: 800; margin: 0.5rem 0; }
-    .tier .price span { font-size: 0.95rem; font-weight: 500; color: var(--ink-muted); }
-    .tier p.desc { color: var(--ink-muted); font-size: 0.94rem; margin: 0 0 1.25rem; }
-    .tier ul { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 0.55rem; font-size: 0.94rem; }
-    .tier li::before { content: "✓ "; color: var(--ok); font-weight: 800; }
-    .tier .btn { margin-top: auto; width: 100%; }
+    textarea { min-height: 7rem; resize: vertical; display: block; }
+    .error { display: none; margin-top: 0.45rem; color: var(--redline); font-weight: 800; font-size: 1rem; }
+    :is(input, textarea):is(:user-invalid, [aria-invalid="true"]) { border-color: var(--redline); }
+    :is(input, textarea):is(:user-invalid, [aria-invalid="true"]) ~ .error { display: block; }
+    .hint { margin-top: 0.6rem; font-size: 1rem; }
+    .details { border: 0; margin: 1.75rem 0 0; padding: 0; min-width: 0; }
+    .js .details:not(.open) { display: none; }
+    html:not(.js) #reveal { display: none; }
+    .details legend { padding: 0; font-weight: 800; font-size: 1.375rem; line-height: 1.2; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.25rem; margin-block: 1.1rem 1.4rem; }
+    .fields .full { grid-column: 1 / -1; }
+    .notice { background: var(--yellow); padding: 0.9rem 1rem; margin-top: 1rem; }
+    .picked { margin-top: 0.75rem; }
+    .status { margin-top: 1rem; }
+    .status:not(:empty) { padding: 0.9rem 1rem; border: 2px solid var(--ink); }
+    .status.failed { border-color: var(--redline); }
+    .trap { position: absolute; left: -9999px; }
 
-    /* 5-Question Scorecard Form */
-    .form-wrap { max-width: 680px; margin-inline: auto; }
-    .field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1.1rem; }
-    .field label { font-weight: 700; font-size: 0.94rem; }
-    .hint { font-size: 0.82rem; color: var(--ink-muted); }
-    input[type="text"], input[type="email"], input[type="tel"], input[type="url"], select, textarea {
-      font: inherit; font-size: max(1rem, 1em); padding: 0.75rem 0.9rem; min-height: 48px;
-      border: 1.5px solid #3c5168; border-radius: 8px; background: #0e1620; color: var(--ink); width: 100%;
-    }
-    textarea { min-height: 90px; resize: vertical; }
-    fieldset { border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem; margin: 0 0 1.1rem; }
-    legend { font-weight: 700; padding-inline: 0.4rem; font-size: 0.94rem; }
-    .radio-group { display: grid; gap: 0.5rem; margin-top: 0.35rem; }
-    .radio-item { display: flex; align-items: center; gap: 0.6rem; min-height: 36px; }
-    .radio-item input { accent-color: var(--gold); width: 1.15rem; height: 1.15rem; margin: 0; }
-    .error-msg { display: none; color: var(--error); font-size: 0.86rem; font-weight: 600; }
-    :is(:user-invalid, .user-invalid-fallback) { border-color: var(--error); }
-    :is(:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
-    .status-box { display: none; margin-top: 1rem; padding: 1rem; border-radius: 8px; font-weight: 600; }
-    .status-box.show { display: block; background: rgba(34, 197, 94, 0.14); border: 1px solid var(--ok); color: #bbf7d0; }
+    /* Inspection report */
+    .report { margin-top: 2.5rem; }
+    .report .sheet { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+    .report-main { padding: 2rem 2.25rem 1.5rem; }
+    .report-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+    .report-title p { font-size: 1rem; }
+    .meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.3rem 1.25rem; margin: 1rem 0; }
+    .meta dt { font-weight: 400; }
+    .meta dd { margin: 0; }
+    .lines { list-style: none; margin: 0; padding: 0; }
+    .lines li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 5.5rem; gap: 0.25rem 1rem; padding-block: 0.8rem; border-top: 1px solid var(--ink); align-items: baseline; }
+    .lines b { font-weight: 800; }
+    .verdict { text-align: right; }
+    .lines .bad { padding-block: 1.4rem; align-items: center; }
+    .bad .verdict { position: relative; justify-self: end; color: var(--redline); font-size: 1.125rem; padding: 0.35rem 0.6rem; margin-right: -0.6rem; }
+    .bad .verdict svg { position: absolute; inset: -0.75rem -0.9rem; width: calc(100% + 1.8rem); height: calc(100% + 1.5rem); overflow: visible; pointer-events: none; }
+    .bad .plain { display: block; margin-top: 0.4rem; color: var(--redline); font-weight: 800; }
+    .report-after { background: var(--yellow); border-left: 2px dashed var(--ink); padding: 2rem 2rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .pass { font-size: 1.875rem; line-height: 1.15; display: block; }
 
-    footer { border-top: 1px solid var(--border); padding-block: 2rem; text-align: center; color: var(--ink-muted); font-size: 0.9rem; }
+    /* Sections */
+    .section { padding-block: 5rem; border-top: 2px solid var(--ink); }
+    .section .intro { margin-top: 1rem; max-width: 62ch; }
+
+    .how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 2.5rem 4rem; }
+    .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+    .steps li { counter-increment: s; display: grid; grid-template-columns: 4rem minmax(0, 1fr); padding-block: 1.5rem; border-top: 1px solid var(--ink); }
+    .steps li:first-child { border-top: 0; padding-top: 0; }
+    .steps li::before { content: counter(s); font-weight: 800; font-size: 3rem; line-height: 0.9; }
+    .steps p { margin-top: 0.4rem; max-width: 58ch; }
+
+    .orders { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; align-items: stretch; }
+    .orders .paper { display: grid; }
+    .orders .sheet { padding: 2.25rem 1.75rem 1.5rem; display: flex; flex-direction: column; }
+    .orders .yellow { background: var(--yellow); }
+    .orders .pink { background: var(--pink); }
+    .price { font-weight: 800; font-size: 2.75rem; line-height: 1; letter-spacing: -0.02em; margin-block: 1rem; }
+    .price small { font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; }
+    .lead-order .price { font-size: 4.5rem; }
+    .orders ul { margin: 1.1rem 0 1.5rem; padding: 0; list-style: none; }
+    .orders li { padding-block: 0.55rem; border-top: 1px solid var(--ink); }
+    .orders .btn { margin-top: auto; }
+    .copy-name { margin-top: 1rem; padding-top: 0.8rem; border-top: 2px dashed var(--ink); font-size: 0.9375rem; }
+    .custom { margin-top: 2rem; max-width: 70ch; }
+
+    .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; margin-top: 2.5rem; }
+    .slider + .slider { margin-top: 1.25rem; }
+    .slider-head { display: flex; justify-content: space-between; gap: 1rem; }
+    .slider-head output { font-weight: 800; white-space: nowrap; }
+    .slider-head label { font-weight: 400; }
+    input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+    .sums { margin: 0; border-top: 2px solid var(--ink); }
+    .sums div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; padding-block: 0.9rem; border-bottom: 1px solid var(--ink); }
+    .sums dd { margin: 0; font-weight: 800; font-size: 1.375rem; }
+    .sums .big dd { font-size: 2.25rem; line-height: 1.1; }
+    .calc-note { margin-top: 1rem; font-size: 1rem; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* Sign-off */
+    .signoff { border-top: 2px dashed var(--ink); padding-block: 4rem 2.5rem; }
+    .signoff .signed { font-weight: 800; font-size: clamp(1.5rem, 3.2vw, 2.125rem); line-height: 1.2; letter-spacing: -0.01em; max-width: 36ch; text-wrap: balance; }
+    .signoff .write { margin-top: 1rem; }
+    .signoff .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin-top: 3rem; font-size: 1rem; }
+    .signoff .links a { padding-block: 0.6rem; }
+    .signoff .links span { padding-block: 0.6rem; margin-right: auto; }
+
+    @media (max-width: 960px) {
+      .orders { grid-template-columns: 1fr 1fr; }
+      .lead-order { grid-column: 1 / -1; }
+      .report .sheet { grid-template-columns: minmax(0, 1fr); }
+      .report-after { border-left: 0; border-top: 2px dashed var(--ink); }
+      .how, .calc { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .top nav { display: none; }
+      .hero { padding-block: 1rem 3.5rem; }
+      .section { padding-block: 3.5rem; }
+      .site-row, .fields, .orders { grid-template-columns: minmax(0, 1fr); }
+      .site-row .btn { margin-top: 0.75rem; order: 1; }
+      .report { margin-top: 2.5rem; }
+      .report-main, .report-after { padding-inline: 1.25rem; }
+      .meta { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .meta dd + dt { margin-top: 0.5rem; }
+      .lines li { grid-template-columns: minmax(0, 1fr) auto; }
+      .lines .what { grid-column: 1 / -1; grid-row: 2; }
+      .steps li { grid-template-columns: 3rem minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#">Elev8 <span>Digital</span></a>
-      <nav aria-label="Primary navigation">
-        <ul>
-          <li><a href="#calculator">Missed-Lead Calculator</a></li>
-          <li><a href="#packages">Packages</a></li>
-          <li><a href="#scorecard">Free Lead-Leak Audit</a></li>
-          <li><a class="btn btn-primary" href="#scorecard">Check My Site</a></li>
-        </ul>
-      </nav>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="wrap top">
+    <a class="brand" href="#main">
+      <svg viewBox="0 0 72 72" overflow="visible" aria-hidden="true" focusable="false">
+        <rect x="2" y="2" width="68" height="68" fill="none" stroke="#111111" stroke-width="4"/>
+        <text x="9" y="61" font-size="33" fill="#111111">E8</text>
+        <path d="M44 22L54 32L74 4" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+        <path d="M44 22L54 32L74 4" fill="none" stroke="#C4281B" stroke-width="5"/>
+      </svg>
+      Elev8 Digital
+    </a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#calculator">Calculator</a>
+    </nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <span class="pill">Elyria &amp; Lorain County, OH &bull; Proof-First Local Lead Systems</span>
-        <h1>80% of Local Service Calls Go Unanswered. Stop Handing Jobs to Competitors.</h1>
-        <p class="lead">We fix verified website &amp; SSL leaks in 48 hours, install instant missed-call text-back, and deploy 24/7 AI lead capture so every homeowner or patient gets answered in under 30 seconds.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#scorecard">Run the 60-Second Lead-Leak Scorecard</a>
-          <a class="btn btn-outline" href="#packages">See Gold / Silver / Bronze Pricing</a>
-        </div>
-      </div>
-    </section>
+  <main id="main">
+    <section class="hero wrap">
+      <h1><span>Your website is losing you jobs.</span> <span>Here's the proof.</span></h1>
+      <p class="lead">I check local business sites for dead links, certificate errors and form problems. You see the evidence before you pay for anything. If your site is clean, I'll tell you that too.</p>
 
-    <section class="block" id="calculator">
-      <div class="container">
-        <h2>How Much Revenue Is Walking Out Your Digital Front Door?</h2>
-        <p class="sub">Adjust the sliders to match your business. One recovered HVAC install, dental patient, or roof job usually pays for an entire year of automation.</p>
-        <div class="calc-grid">
-          <div class="panel">
-            <div class="slider-row">
-              <div class="slider-head"><label for="missed-calls">Missed calls or unreturned web leads / month</label><span class="slider-val" id="missed-val">8</span></div>
-              <input type="range" id="missed-calls" min="2" max="40" value="8">
+      <form class="check" id="check" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST">
+        <div class="trap" aria-hidden="true">
+          <label for="trap">Leave this empty</label>
+          <input type="text" id="trap" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" id="interest" name="interested_in" value="Free website check">
+
+        <div class="site-row">
+          <label for="site">Your website address</label>
+          <input type="text" id="site" name="website" required inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false"
+                 pattern="\s*([a-zA-Z]+:\/\/)?([^\s\/.]+\.)+[^\s\/.]{2,}(\/\S*)?\s*" aria-describedby="site-error">
+          <button type="button" class="btn" id="reveal" aria-expanded="false" aria-controls="details">Check my site</button>
+          <p class="error" id="site-error">Enter your website address, like yourbusiness.com.</p>
+        </div>
+        <p class="picked" id="picked" hidden></p>
+
+        <fieldset class="details" id="details">
+          <legend>Where should I send the report?</legend>
+          <p class="hint">I run each check and read the results myself, so this isn't instant. The check is free.</p>
+          <p class="notice" id="preview" hidden><strong>Preview mode.</strong> This form isn't connected yet, so nothing you enter will be sent or saved. To get a check now, email <a href="mailto:hello@elev8dig.com">hello@elev8dig.com</a>.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required pattern=".*\S.*" aria-describedby="name-error">
+              <p class="error" id="name-error">Enter your name.</p>
             </div>
-            <div class="slider-row">
-              <div class="slider-head"><label for="job-value">Average revenue per booked job / new patient</label><span class="slider-val" id="job-val">$1,200</span></div>
-              <input type="range" id="job-value" min="250" max="10000" step="50" value="1200">
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+              <p class="error" id="email-error">Enter an email address, like you@example.com.</p>
             </div>
-            <div class="slider-row">
-              <div class="slider-head"><label for="close-rate">Your normal close rate on answered leads</label><span class="slider-val" id="close-val">35%</span></div>
-              <input type="range" id="close-rate" min="10" max="80" step="5" value="35">
+            <div class="field full">
+              <label for="phone">Phone <span class="optional">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" pattern="(\D*\d){10,}\D*" aria-describedby="phone-error">
+              <p class="error" id="phone-error">Enter at least 10 digits, or leave this blank.</p>
+            </div>
+            <div class="field full">
+              <label for="notes">Notes <span class="optional">(optional)</span></label>
+              <textarea id="notes" name="notes" aria-describedby="notes-hint"></textarea>
+              <p class="hint" id="notes-hint">Anything you've noticed, or that customers have complained about.</p>
             </div>
           </div>
+          <button type="submit" class="btn" id="send">Send my request</button>
+        </fieldset>
+        <p class="status" id="status" role="status"></p>
+      </form>
 
-          <div class="roi-box" aria-live="polite">
-            <div class="roi-label">Estimated Monthly Revenue Leaked</div>
-            <div class="roi-num" id="leaked-mo">$3,360 / mo</div>
-            <div class="roi-label" style="margin-top:0.35rem">That's <strong id="leaked-yr" style="color:#fff">$40,320 / year</strong> going to the next listing on Google.</div>
-            <div class="roi-stat-row">
-              <div class="roi-stat">
-                <strong id="recovered-mo">+$2,016 / mo</strong>
-                <span>Projected recovery at 60% capture</span>
-              </div>
-              <div class="roi-stat">
-                <strong id="roi-mult">4.0x ROI</strong>
-                <span>vs. $499/mo Silver package</span>
-              </div>
+      <article class="report paper" aria-labelledby="report-title">
+        <div class="sheet">
+          <div class="report-main">
+            <div class="report-title">
+              <h2 id="report-title" style="font-size:1.375rem;line-height:1.25;letter-spacing:0">Sample Verification Report — Deterministic Check Format</h2>
+              <p>Example data, not a real business. Yours lists your own pages.</p>
             </div>
+            <dl class="meta">
+              <dt>Website</dt><dd class="evidence">https://www.your-business.example</dd>
+              <dt>Checked</dt><dd class="evidence">2026-01-12T14:02:11+00:00</dd>
+            </dl>
+            <ul class="lines">
+              <li class="bad">
+                <b>Booking link</b>
+                <span class="what"><span class="evidence">broken_link: Link returned HTTP 404: https://www.your-business.example/book-online</span>
+                  <span class="plain">The “Book online” button leads to an error page.</span></span>
+                <span class="verdict evidence">FAIL
+                  <svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M62 5C30 0 4 12 4 31C4 49 28 57 54 56C80 55 97 45 96 28C95 12 72 3 40 8" fill="none" stroke="#C4281B" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+                </span>
+              </li>
+              <li><b>Homepage</b><span class="what evidence">HTTP 200, 412 ms</span><span class="verdict evidence">PASS</span></li>
+              <li><b>TLS certificate</b><span class="what evidence">valid, 74 days left</span><span class="verdict evidence">PASS</span></li>
+              <li><b>Mobile layout tag</b><span class="what evidence">viewport present</span><span class="verdict evidence">PASS</span></li>
+            </ul>
+          </div>
+          <div class="report-after">
+            <h3>After Fix</h3>
+            <strong class="pass evidence">PASS<br>200 OK</strong>
+            <p class="evidence">https://www.your-business.example/book-online</p>
+            <p class="evidence">2026-01-13T16:40:27+00:00</p>
+            <p class="foot">Same check, same link, run again after the repair. You get both results.</p>
           </div>
         </div>
+      </article>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap how">
+        <h2>How the check works</h2>
+        <ol class="steps">
+          <li><div><h3>Deterministic scan</h3><p>A script loads your site and tests the things that either work or don't: links, images, booking pages, security certificate and form addresses. No AI guesses about what might be wrong.</p></div></li>
+          <li><div><h3>Plain-English report with proof</h3><p>You get the exact address, the exact error and the time it was recorded, with a sentence on what a customer sees. You can click the link and check it yourself.</p></div></li>
+          <li><div><h3>Fixed and re-verified</h3><p>If you hire me, I fix the problem and run the same check again. The before and after results go to you side by side.</p></div></li>
+        </ol>
       </div>
     </section>
 
-    <section class="block" id="packages">
-      <div class="container">
-        <h2>Simple, Proof-First Packages (No Long-Term Lock-In)</h2>
-        <p class="sub">Start with a one-time verified fix, or install our complete missed-call &amp; AI intake system. Cancel monthly retainers anytime with 30 days' notice.</p>
-        <div class="pricing-grid">
-          <article class="tier">
-            <span class="tier-badge">Bronze &bull; Foot-in-the-Door</span>
-            <h3>Verified Bug &amp; SSL Micro-Fix</h3>
-            <div class="price">$199 <span>one-time</span></div>
-            <p class="desc">Fix the exact broken SSL certificate, dead booking link, or failing contact form we verified on your website.</p>
-            <ul>
-              <li>Exact verified issue resolved in 48 hours</li>
-              <li>Before &amp; after deterministic proof report</li>
-              <li>Full homepage + booking path check</li>
-              <li>Zero retainer required</li>
-            </ul>
-            <a class="btn btn-outline" href="#scorecard" data-pkg="Bronze ($199 Micro-Fix)">Choose Bronze</a>
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <h2>Start with one fix</h2>
+        <p class="intro">The fix is a one-time price and doesn't sign you up for anything. The monthly plans are optional, and you can cancel them with 30 days' notice.</p>
+        <div class="orders">
+          <article class="paper lead-order">
+            <div class="sheet">
+              <h3>Verified Bug Fix</h3>
+              <p class="price">$199 <small>one time</small></p>
+              <p>One problem from your report, repaired and proven. That could be a certificate error, a dead booking link or a contact form that doesn't deliver.</p>
+              <ul>
+                <li>The exact problem in your report, fixed</li>
+                <li>Before and after results in writing</li>
+                <li>Homepage and booking path checked again</li>
+                <li>No monthly plan required</li>
+              </ul>
+              <a class="btn" href="#check" data-pick="Verified Bug Fix, $199 one time">Start with a free check</a>
+              <p class="copy-name">White copy</p>
+            </div>
           </article>
-
-          <article class="tier featured">
-            <span class="tier-badge">Silver &bull; Most Popular</span>
-            <h3>Missed-Call Text-Back &amp; AI Lead Capture</h3>
-            <div class="price">$499 <span>/ month</span></div>
-            <p class="desc">Never lose another lead when your crew is on a job site or the front desk is on another line.</p>
-            <ul>
-              <li>Instant missed-call SMS reply in under 30 seconds</li>
-              <li>24/7 website AI quote &amp; FAQ assistant trained on your services</li>
-              <li>Instant lead alerts straight to your cell phone</li>
-              <li>Weekly automated uptime, SSL &amp; form health monitoring</li>
-              <li>Includes 1 verified website micro-fix free</li>
-            </ul>
-            <a class="btn btn-primary" href="#scorecard" data-pkg="Silver ($499/mo Lead Capture)">Choose Silver</a>
+          <article class="paper">
+            <div class="sheet yellow">
+              <h3>Automated Site, SSL and Form Monitoring</h3>
+              <p class="price">$49 <small>a month</small></p>
+              <p>The same checks, run every week, so you hear about a problem before a customer does.</p>
+              <ul>
+                <li>Weekly link and form checks</li>
+                <li>Certificate and uptime checks</li>
+                <li>An alert when something fails</li>
+              </ul>
+              <a class="btn" href="#check" data-pick="Site Monitoring, $49 a month">Ask about monitoring</a>
+              <p class="copy-name">Yellow copy</p>
+            </div>
           </article>
-
-          <article class="tier">
-            <span class="tier-badge">Gold &bull; Full Automation</span>
-            <h3>AI Receptionist &amp; Booking Engine</h3>
-            <div class="price">$750 <span>/ mo + $1,500 setup</span></div>
-            <p class="desc">End-to-end AI voice + SMS receptionist wired into your calendar, CRM, and Google review workflow.</p>
-            <ul>
-              <li>Everything in Silver included</li>
-              <li>24/7 AI voice/SMS intake that qualifies &amp; books appointments</li>
-              <li>Automated estimate follow-up &amp; Google review requests</li>
-              <li>Custom local SEO/GEO landing pages to grow inbound leads</li>
-              <li>Monthly ROI &amp; call-capture scoreboard</li>
-            </ul>
-            <a class="btn btn-secondary" href="#scorecard" data-pkg="Gold ($1,500 + $750/mo Full AI)">Choose Gold</a>
+          <article class="paper">
+            <div class="sheet pink">
+              <h3>Missed-Call Text-Back and AI Lead Capture</h3>
+              <p class="price">$499 <small>a month</small></p>
+              <p>For when you're on a job and can't pick up.</p>
+              <ul>
+                <li>Automatic text to callers you miss</li>
+                <li>Website assistant for quotes and common questions</li>
+                <li>New leads sent to your phone</li>
+                <li>Weekly monitoring and one verified fix included</li>
+              </ul>
+              <a class="btn" href="#check" data-pick="Missed-Call Text-Back and AI Lead Capture, $499 a month">Ask about text-back</a>
+              <p class="copy-name">Pink copy</p>
+            </div>
           </article>
         </div>
+        <p class="custom"><strong>Need calls answered and appointments booked too?</strong> Gold is a custom AI intake setup tied to your calendar and customer list. It's priced by quote. <a href="#check" data-pick="Gold custom AI intake, by quote">Ask for a quote</a></p>
       </div>
     </section>
 
-    <section class="block" id="scorecard">
-      <div class="container">
-        <div class="form-wrap panel">
-          <h2 id="sc-title">Free 5-Question Lead-Leak Scorecard</h2>
-          <p class="sub" style="margin-bottom:1.35rem">Tell us where you're losing time or calls. We'll run a deterministic site check and send back a custom 1-page action plan within 24 hours.</p>
-          <form id="scorecard-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" aria-labelledby="sc-title" novalidate>
-            <div style="position:absolute;left:-9999px" aria-hidden="true">
-              <label for="sc-hp">Leave empty</label>
-              <input type="text" id="sc-hp" name="website_hp" tabindex="-1" autocomplete="off">
+    <section class="section" id="calculator">
+      <div class="wrap">
+        <h2>What could missed leads be costing you?</h2>
+        <p class="intro">This is an illustration, not a measurement of your business. The starting numbers are placeholders, so replace them with your own.</p>
+        <div class="calc">
+          <div>
+            <div class="slider">
+              <div class="slider-head"><label for="missed">Missed calls or unanswered leads a month</label><output id="missed-out" for="missed" aria-live="off">8</output></div>
+              <input type="range" id="missed" min="0" max="40" value="8">
             </div>
-
-            <div class="field">
-              <label for="sc-biz">1. Business Name &amp; Website URL *</label>
-              <input type="text" id="sc-biz" name="business_and_url" required placeholder="e.g., Acme Plumbing — acmeplumbing.com" data-error="sc-biz-err">
-              <div id="sc-biz-err" class="error-msg">Please enter your business name or website.</div>
+            <div class="slider">
+              <div class="slider-head"><label for="value">Average value of a job</label><output id="value-out" for="value" aria-live="off">$1,200</output></div>
+              <input type="range" id="value" min="100" max="10000" step="50" value="1200">
             </div>
-
-            <div class="field">
-              <label for="sc-situation">2. Which best describes your current lead flow? *</label>
-              <select id="sc-situation" name="current_situation" required data-error="sc-sit-err">
-                <option value="">Choose one...</option>
-                <option value="We miss calls while working / on job sites">We miss calls while out on job sites or busy with customers</option>
-                <option value="Website has errors or gets poor form conversions">Our website feels outdated, broken, or rarely generates quotes</option>
-                <option value="Slow follow-up loses estimates">Leads come in, but follow-up is manual and inconsistent</option>
-                <option value="Want more exclusive local leads">We want more exclusive local inbound leads each month</option>
-              </select>
-              <div id="sc-sit-err" class="error-msg">Please choose your current situation.</div>
+            <div class="slider">
+              <div class="slider-head"><label for="close">Share of answered leads you win</label><output id="close-out" for="close" aria-live="off">35%</output></div>
+              <input type="range" id="close" min="5" max="80" step="5" value="35">
             </div>
-
-            <fieldset>
-              <legend>3. Which outcome matters most in the next 60 days? *</legend>
-              <div class="radio-group">
-                <div class="radio-item"><input type="radio" id="o1" name="goal" value="Fix verified site/SSL/form bugs fast" required><label for="o1">Fix website/SSL/form bugs immediately</label></div>
-                <div class="radio-item"><input type="radio" id="o2" name="goal" value="Stop losing missed calls with instant text-back"><label for="o2">Stop losing missed calls (instant text-back &amp; AI capture)</label></div>
-                <div class="radio-item"><input type="radio" id="o3" name="goal" value="Automate booking & follow-ups with AI"><label for="o3">Automate intake, booking &amp; follow-ups with AI</label></div>
-                <div class="radio-item"><input type="radio" id="o4" name="goal" value="Buy exclusive local inbound leads"><label for="o4">Get exclusive inbound local leads ($500/mo)</label></div>
-              </div>
-            </fieldset>
-
-            <div class="field">
-              <label for="sc-budget">4. Which package fits your budget best? *</label>
-              <select id="sc-budget" name="preferred_package" required data-error="sc-bud-err">
-                <option value="">Select a package...</option>
-                <option value="Bronze ($199 Micro-Fix)">Bronze — $199 one-time verified fix</option>
-                <option value="Silver ($499/mo Lead Capture)">Silver — $499/mo missed-call &amp; AI lead capture</option>
-                <option value="Gold ($1,500 + $750/mo Full AI)">Gold — $1,500 setup + $750/mo full AI receptionist</option>
-                <option value="Not sure yet — send free audit first">Not sure yet — send my free verified audit first</option>
-              </select>
-              <div id="sc-bud-err" class="error-msg">Please select a package or audit preference.</div>
+            <div class="slider">
+              <div class="slider-head"><label for="recovery">Recovery rate: share of missed leads you'd get back</label><output id="recovery-out" for="recovery" aria-live="off">60%</output></div>
+              <input type="range" id="recovery" min="0" max="100" step="5" value="60" aria-describedby="recovery-hint">
+              <p class="hint" id="recovery-hint" style="margin-top:0">60% is an assumption, not a result I've measured. Try it lower.</p>
             </div>
-
-            <div class="field">
-              <label for="sc-contact">5. Your Name, Email &amp; Best Phone *</label>
-              <input type="text" id="sc-contact" name="contact_info" autocomplete="name" required placeholder="Name, email, and best cell number" data-error="sc-con-err">
-              <div id="sc-con-err" class="error-msg">Please enter your contact details so we can send your audit.</div>
-            </div>
-
-            <div class="field">
-              <label for="sc-notes">Anything else holding back your leads right now? (optional)</label>
-              <textarea id="sc-notes" name="notes" placeholder="Current CRM/phone system, biggest headache, or best time for a 10-min call..."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width:100%">Send My Free Lead-Leak Plan</button>
-            <div class="status-box" id="sc-status" role="status" aria-live="polite"></div>
-          </form>
+          </div>
+          <div>
+            <dl class="sums">
+              <div class="big"><dt>Estimated value missed, per month</dt><dd id="lost">$3,360</dd></div>
+              <div><dt>Estimated value missed, per year</dt><dd id="lost-year">$40,320</dd></div>
+              <div><dt>Estimated value recovered, per month</dt><dd id="back">$2,016</dd></div>
+              <div><dt>Estimate after the $499 monthly fee</dt><dd id="net">$1,517</dd></div>
+            </dl>
+            <p class="calc-note" id="calc-note"></p>
+            <p class="calc-note">All four figures are illustrative estimates of sales, not profit. They assume every missed call was a real customer. The first is leads × job value × share won.</p>
+            <p class="sr" id="calc-live" aria-live="polite"></p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      &copy; 2026 Elev8 Digital (elev8dig.com) &bull; Elyria &amp; Lorain County, Ohio &bull; Proof-First Local Web &amp; AI Lead Systems
+  <footer class="signoff">
+    <div class="wrap">
+      <p class="signed">Jorden in Elyria, OH — I personally review every audit before sending it.</p>
+      <p class="write">Questions first? Write to <a href="mailto:hello@elev8dig.com">hello@elev8dig.com</a>.</p>
+      <div class="links">
+        <span>© 2026 Elev8 Digital</span>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#check">Check my site</a>
+      </div>
     </div>
   </footer>
 
   <script>
     (() => {
-      // Interactive ROI calculator
-      const missed = document.getElementById('missed-calls');
-      const jobVal = document.getElementById('job-value');
-      const closeRate = document.getElementById('close-rate');
-      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+      const $ = (id) => document.getElementById(id);
 
-      const recalc = () => {
-        const m = Number(missed.value), j = Number(jobVal.value), c = Number(closeRate.value) / 100;
-        document.getElementById('missed-val').textContent = m;
-        document.getElementById('job-val').textContent = fmt(j);
-        document.getElementById('close-val').textContent = Math.round(c * 100) + '%';
-        const leakedMo = m * j * c;
-        const recovered = leakedMo * 0.6;
-        const mult = recovered / 499;
-        document.getElementById('leaked-mo').textContent = fmt(leakedMo) + ' / mo';
-        document.getElementById('leaked-yr').textContent = fmt(leakedMo * 12) + ' / year';
-        document.getElementById('recovered-mo').textContent = '+' + fmt(recovered) + ' / mo';
-        document.getElementById('roi-mult').textContent = mult.toFixed(1) + 'x ROI';
+      /* ---------- Website check form ---------- */
+      const form = $('check'), site = $('site'), details = $('details'), reveal = $('reveal');
+      const send = $('send'), status = $('status'), picked = $('picked');
+      const wired = !form.getAttribute('action').includes('REPLACE_WITH_FORMSPREE_ID');
+
+      form.noValidate = true;          // messages below replace the browser's bubbles
+      details.disabled = true;         // hidden fields can't block step 1
+      $('preview').hidden = wired;
+
+      const mark = (el) => {
+        const ok = el.validity.valid;
+        el.setAttribute('aria-invalid', String(!ok));
+        return ok;
       };
-      [missed, jobVal, closeRate].forEach((el) => el.addEventListener('input', recalc));
-      recalc();
+      const say = (message, failed = false) => {
+        status.classList.toggle('failed', failed);
+        status.textContent = message;
+      };
 
-      // Package pre-select links
-      document.querySelectorAll('[data-pkg]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const sel = document.getElementById('sc-budget');
-          if (sel) sel.value = btn.dataset.pkg;
-        });
+      // Check a field when the visitor leaves it, then live while it's wrong.
+      form.addEventListener('focusout', (e) => {
+        if (e.target.matches('input, textarea') && e.target.value) mark(e.target);
+      });
+      form.addEventListener('input', (e) => {
+        if (e.target.getAttribute('aria-invalid') === 'true') mark(e.target);
       });
 
-      // Accessible validation & submit
-      const form = document.getElementById('scorecard-form');
-      const status = document.getElementById('sc-status');
-      const sync = (el) => {
-        if (!el.matches?.('input, select, textarea') || el.type === 'radio') return;
-        const bad = CSS.supports('selector(:user-invalid)') ? el.matches(':user-invalid') : !el.validity.valid;
-        el.setAttribute('aria-invalid', bad ? 'true' : 'false');
-        el.classList.toggle('user-invalid-fallback', bad);
+      const openDetails = () => {
+        if (!mark(site)) { site.focus(); return; }
+        details.disabled = false;
+        details.classList.add('open');
+        reveal.setAttribute('aria-expanded', 'true');
+        reveal.hidden = true;
+        $('name').focus();
       };
-      form.addEventListener('blur', (e) => sync(e.target), true);
-      form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') sync(e.target); });
-      form.addEventListener('invalid', (e) => sync(e.target), true);
+      reveal.addEventListener('click', openDetails);
+      site.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && details.disabled) { e.preventDefault(); openDetails(); }
+      });
+
+      document.querySelectorAll('[data-pick]').forEach((link) => link.addEventListener('click', () => {
+        $('interest').value = link.dataset.pick;
+        picked.textContent = 'Asking about: ' + link.dataset.pick + '. It starts with the free check.';
+        picked.hidden = false;
+        site.focus({ preventScroll: true });
+      }));
 
       form.addEventListener('submit', async (e) => {
-        if (!form.checkValidity()) {
-          e.preventDefault();
-          const first = form.querySelector(':invalid');
-          if (first) first.focus();
+        e.preventDefault();
+        if (details.disabled) { openDetails(); return; }
+        const bad = [...form.querySelectorAll('input:not([type="hidden"]), textarea')].filter((el) => !mark(el));
+        if (bad.length) { bad[0].focus(); return; }
+
+        if (!wired) {
+          say('Preview mode: your request was not sent or saved, because this form isn\'t connected yet. Please email hello@elev8dig.com instead.', true);
           return;
         }
-        e.preventDefault();
-        const honey = document.getElementById('sc-hp');
-        if (honey && honey.value) return;
-        const payload = Object.fromEntries(new FormData(form).entries());
-        payload.submitted_at = new Date().toISOString();
-        const endpoint = form.getAttribute('action') || '';
+        const failed = 'Your request didn\'t go through. Your answers are still here, so try again or email hello@elev8dig.com.';
+        if ($('trap').value) { say(failed, true); return; }
+
+        send.disabled = true;
+        say('Sending your request…');
         try {
-          if (endpoint && !endpoint.includes('REPLACE_WITH_FORMSPREE_ID')) {
-            await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
-          } else {
-            const list = JSON.parse(localStorage.getItem('elev8_scorecard_leads') || '[]');
-            list.push(payload);
-            localStorage.setItem('elev8_scorecard_leads', JSON.stringify(list));
-          }
-          status.className = 'status-box show';
-          status.textContent = 'Scorecard received! Jorden will review your site and send your 1-page Lead-Leak Plan within 24 hours.';
-          form.reset();
-        } catch (_) {
-          status.className = 'status-box show';
-          status.textContent = 'Captured locally—connect Formspree in index.html to route submissions straight to your inbox.';
+          const res = await fetch(form.action, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new FormData(form),
+            signal: AbortSignal.timeout(15000)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          details.disabled = true;
+          details.classList.remove('open');
+          say('Request received. I\'ll check your site and email you the results. — Jorden');
+        } catch {
+          say(failed, true);
+        } finally {
+          send.disabled = false;
         }
       });
+
+      /* ---------- Calculator ---------- */
+      const FEE = 499;
+      const sliders = ['missed', 'value', 'close', 'recovery'];
+      const usd = (n) => (Math.round(n) < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
+      let timer;
+
+      const recalc = (announce) => {
+        const [missed, value, close, recovery] = sliders.map((id) => Number($(id).value));
+        const lost = missed * value * close / 100;
+        const back = lost * recovery / 100;
+        const net = back - FEE;
+        const shown = { missed: String(missed), value: usd(value), close: close + '%', recovery: recovery + '%' };
+        sliders.forEach((id) => {
+          $(id + '-out').textContent = shown[id];
+          $(id).setAttribute('aria-valuetext', shown[id]);
+        });
+        $('lost').textContent = usd(lost);
+        $('lost-year').textContent = usd(lost * 12);
+        $('back').textContent = usd(back);
+        $('net').textContent = usd(net);
+        $('calc-note').textContent = net > 0
+          ? 'On these numbers, the $499 plan would bring in more than it costs.'
+          : 'On these numbers, the $499 plan would not pay for itself. I\'d tell you to skip it.';
+        if (!announce) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          $('calc-live').textContent = `Estimated ${usd(lost)} missed and ${usd(back)} recovered per month.`;
+        }, 600);
+      };
+      sliders.forEach((id) => $(id).addEventListener('input', () => recalc(true)));
+      recalc(false);
     })();
   </script>
 </body>
