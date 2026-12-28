@@ -69,7 +69,8 @@ a { color: var(--magenta); text-underline-offset: 0.18em; }
   html { scroll-padding-top: 1rem; }
   .nav-row { flex-wrap: wrap; }
   .site-header nav { width: 100%; }
-  .site-header nav ul { flex-wrap: wrap; gap: 0 1.25rem; }
+  .site-header nav ul { flex-wrap: wrap; justify-content: space-between; gap: 0 0.9rem; }
+  .site-header nav a:not(.btn) { font-size: 1rem; }
   .site-header nav li:last-child { width: 100%; margin-top: 0.4rem; }
   .site-header nav .btn { width: 100%; }
 }
@@ -88,13 +89,15 @@ a { color: var(--magenta); text-underline-offset: 0.18em; }
 .tag { position: absolute; background: var(--white); border: 1px solid var(--magenta); padding: 0.3rem 0.6rem; font: 500 0.8125rem/1.35 var(--mono); white-space: nowrap; }
 .tag b { display: block; font-weight: 500; color: var(--magenta); }
 .tag-cap { left: 35%; bottom: 66%; }
-.tag-toe { left: 64%; top: 64%; }
-.tag-water { left: 71%; top: 44%; }
+.tag-toe { left: 64%; top: 56.5%; }
+.tag-water { left: 70%; bottom: 65%; }
+@media (max-width: 1240px) { .tag-water span:not(.keep) { display: none; } }
 @media (max-width: 760px) {
   .tag span { display: none; }
   .tag .keep { display: block; }
-  .tag-water { left: auto; right: calc((100% - 100cqw) / 2 + 10px); top: 43%; }
+  .tag-water, .tag-toe { left: auto; right: calc((100% - 100cqw) / 2 + 10px); }
 }
+@media (min-width: 2000px) { .photo:not(.short) { height: 760px; } }
 
 /* Drawing title block */
 .hero-foot { display: grid; grid-template-columns: minmax(0, 700px) minmax(0, 1fr); gap: 2.5rem; align-items: end; padding-bottom: 3.5rem; }
@@ -108,7 +111,7 @@ a { color: var(--magenta); text-underline-offset: 0.18em; }
 .cells dt { font-size: 0.95rem; }
 .cells dd { margin: 0; font: 500 1rem/1.35 var(--mono); }
 .hero-note p { font-size: 1.15rem; max-width: 38ch; }
-.hero-note .label { margin: 0; }
+.hero-note p.label { margin: 0; font-size: 0.8125rem; max-width: none; }
 @media (max-width: 980px) {
   .hero-foot { grid-template-columns: 1fr; gap: 1.5rem; padding-bottom: 2.5rem; }
   .title-block { margin-top: -70px; }
@@ -166,6 +169,8 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 36px; background: v
 .result { border-top: var(--rule); margin-top: 1.6rem; padding-top: 1.25rem; }
 .result output { display: block; font-size: clamp(1.45rem, 3.1vw, 2.15rem); line-height: 1.2; letter-spacing: -0.03em; margin: 0.2rem 0 0.6rem; }
 .result p { margin: 0 0 0.35rem; }
+.wall-drawing { max-width: 340px; margin-top: 1.25rem; border: var(--rule); }
+@media (max-width: 900px) { .wall-drawing { display: none; } }
 
 .carry { margin: 0 0 1.4rem; border: 1px solid var(--magenta); }
 .carry div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; padding: 0.45rem 0.75rem; }

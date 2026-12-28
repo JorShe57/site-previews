@@ -46,6 +46,7 @@
         : '$' + Math.round(at(a)).toLocaleString('en-US') + '–$' + Math.round(at(b)).toLocaleString('en-US') + ' per foot';
       $('est-note').textContent = r.flat ? 'Bluff height and drainage decide this one.' : NOTES[exposure.value];
       $('est-permit').textContent = r.permit;
+      document.querySelectorAll('[data-wall]').forEach((el) => { el.hidden = el.dataset.wall !== wall.value; });
       show('footage', ft + ' ft');
       show('wall', r.name);
       show('exposure', exposure.selectedOptions[0].dataset.short);
